@@ -49,8 +49,8 @@
       ? `<a class="btn btn-danger" href="${TEL_HREF}"><svg class="icon s"><use href="#i-phone"/></svg>Позвонить в аварийную</a><a class="btn btn-fire" href="app.html#new"><svg class="icon s"><use href="#i-camera"/></svg>Заявка с фото</a>`
       : `<a class="btn btn-fire" href="${s.cta ? s.cta.h : 'app.html#new'}">${s.cta ? s.cta.t : 'Вызвать мастера'}</a>`;
     ans.innerHTML = `
-      <div class="ans-top"><span class="tag ans-cat">${s.cat}</span>${s.urgent ? '<span class="tag tag-red">Срочно — звоните</span>' : '<span class="tag tag-mute">Обычная заявка</span>'}</div>
       <h2>${s.title}</h2>
+      <div class="ans-top">${s.urgent ? '<span class="tag tag-red">Срочно — звоните</span>' : '<span class="tag tag-mute">Обычная заявка</span>'}</div>
       <div><h3>Что сделать сейчас</h3><ol class="ans-steps">${s.steps.map(x => `<li>${x}</li>`).join('')}</ol></div>
       <div class="ans-who"><svg class="icon"><use href="#i-clock"/></svg><b>${s.who}</b><span>${s.when} · <i>срок — пример</i></span></div>
       <div><div class="btns">${btns}</div><a class="ans-link" href="${s.memo}">Подробная памятка <svg class="icon xs"><use href="#i-right"/></svg></a></div>`;
