@@ -40,7 +40,13 @@
     users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 14.8c1.8.7 3.1 2.3 3.5 4.7"/>',
     building: '<path d="M5 20.5V4.5h14v16"/><path d="M3.5 20.5h17"/><path d="M8.5 8h2M13.5 8h2M8.5 11.5h2M13.5 11.5h2M8.5 15h2M13.5 15h2"/>',
     filter: '<path d="M4 5.5h16l-6 7.5v6l-4 1.5v-7.5Z"/>',
-    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    ext: '<path d="M13.5 4.5h6v6"/><path d="m19.5 4.5-8 8"/><path d="M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5"/>',
+    mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    cold: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+    vote: '<rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5 13.5 4l3 2.5-3.5 4"/><path d="M8 15.5h8"/>',
+    gas: '<path d="M12 20.5c-3.6 0-5.8-2.4-5.8-5.4 0-3.3 2.6-4.8 3.4-8.1 1.1 1.4 1.5 2.7 1.4 4 1.6-1.6 2.6-4.1 2.4-7 3.5 2.4 5.4 6.3 5.4 10.4 0 3.4-2.4 6.1-6.8 6.1Z"/>'
   };
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');

@@ -1,1 +1,215 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=app.html"><title>Очаг</title><a href="app.html">Открыть прототип</a>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e4d3b">
+<meta name="robots" content="noindex, nofollow">
+<title>УК «Очаг» — управляющая компания дома на Соловьёва, 2 в Балашихе</title>
+<meta name="description" content="Аварийная служба круглосуточно, вызов мастера онлайн со статусами заявки, отключения и новости дома, оплата и показания. УК «Очаг», Балашиха, ул. Соловьёва, 2.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ochag.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/icons.js"></script>
+<script src="assets/house.js"></script>
+</head>
+<body class="pg-index">
+<a class="skip" href="#main">К содержанию</a>
+<nav class="proto-bar" aria-label="Экраны прототипа">
+  <span class="lbl"><span class="long">Прототип · данные для примера</span><span class="short">Пример</span></span>
+  <a href="index.html" aria-current="page">Сайт</a>
+  <a href="app.html">Житель</a>
+  <a href="master.html">Мастер</a>
+  <a href="director.html">Директор</a>
+</nav>
+<header class="site-top glaze-ground">
+  <div class="wrap st-in">
+    <a class="st-logo" href="index.html" aria-label="Очаг — на главную"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Очаг</b><small>управляющая компания</small></span></a>
+    <nav class="st-nav" id="st-nav" aria-label="Разделы сайта"><a href="dom-solovyova-2.html">Наш дом</a><a href="novosti.html">Новости</a><a href="oplata.html">Оплата</a><a href="uslugi.html">Услуги</a><a href="zhitelyam.html">Жителям</a><a href="dokumenty.html">Документы</a><a href="o-kompanii.html">О компании</a><a href="kontakty.html">Контакты</a><a class="nav-cab" href="app.html">Кабинет жителя</a></nav>
+    <div class="st-act">
+      <a class="st-sos" href="tel:+74950000000"><svg class="icon s" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Аварийная · круглосуточно</small><b class="num"><span class="full">+7 (495) 000-00-00</span><span class="short">Авария</span></b></span></a>
+      <a class="btn btn-on-glaze" href="app.html"><svg class="icon s" aria-hidden="true"><use href="#i-user"/></svg>Кабинет<span class="lbl-long">&nbsp;жителя</span></a>
+      <button class="st-burger" type="button" aria-expanded="false" aria-controls="st-nav" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero glaze-ground" aria-labelledby="h-what">
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="h-what">Что случилось?</h1>
+      <p class="hero-sub">Нажмите — подскажем, что сделать прямо сейчас и кто к вам придёт.</p>
+      <div class="stove" role="group" aria-label="Выберите, что случилось">
+        <button class="sit" type="button" data-sit="leak" aria-pressed="true" style="--c:var(--cat-plumb)"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span class="f">Течёт вода</span><span class="s">Течёт</span></button>
+        <button class="sit" type="button" data-sit="power" aria-pressed="false" style="--c:var(--cat-electric)"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span class="f">Нет света</span><span class="s">Свет</span></button>
+        <button class="sit" type="button" data-sit="lift" aria-pressed="false" style="--c:var(--cat-lift)"><svg class="icon" aria-hidden="true"><use href="#i-lift"/></svg><span class="f">Лифт</span><span class="s">Лифт</span></button>
+        <button class="sit" type="button" data-sit="heat" aria-pressed="false" style="--c:var(--cat-heat)"><svg class="icon" aria-hidden="true"><use href="#i-heat"/></svg><span class="f">Холодно дома</span><span class="s">Холодно</span></button>
+        <button class="sit" type="button" data-sit="door" aria-pressed="false" style="--c:var(--cat-door)"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><span class="f">Домофон и шлагбаум</span><span class="s">Домофон</span></button>
+        <button class="sit" type="button" data-sit="clean" aria-pressed="false" style="--c:var(--cat-clean)"><svg class="icon" aria-hidden="true"><use href="#i-broom"/></svg><span class="f">Грязно, мусор</span><span class="s">Грязно</span></button>
+        <button class="sit" type="button" data-sit="bill" aria-pressed="false" style="--c:var(--cat-other)"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg><span class="f">Вопрос по квитанции</span><span class="s">Квитанция</span></button>
+        <button class="sit" type="button" data-sit="other" aria-pressed="false" style="--c:var(--cat-other)"><svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg><span class="f">Другое</span><span class="s">Другое</span></button>
+      </div>
+      <p class="sos-line"><span><svg class="icon xs" aria-hidden="true"><use href="#i-gas"/></svg> Пахнет газом — <b><a href="tel:104">104</a></b></span><span>Пожар — <b><a href="tel:101">101</a></b></span><span>Единая служба — <b><a href="tel:112">112</a></b></span></p>
+    </div>
+    <div class="answer" id="answer" aria-live="polite">
+      <div class="ans-top"><span class="tag tag-red">Срочно — звоните</span></div>
+      <h2>Течёт вода</h2>
+      <p>Перекройте кран на стояке и позвоните в аварийную: <a href="tel:+74950000000">+7 (495) 000-00-00</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-today">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><h2 id="h-today">Сегодня в доме</h2><p>Отключения, работы и анонсы по Соловьёва, 2. Анонсы приходят сюда сами из Telegram-группы дома.</p></div>
+      <a class="more" href="novosti.html">Все новости <svg class="icon s" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </div>
+    <div class="today">
+      <div class="card board">
+        <div class="board-h"><svg class="icon s" aria-hidden="true"><use href="#i-calendar"/></svg>Отключения и работы</div>
+        <article class="ev"><div class="ev-d"><b>Сегодня</b>до 18:00</div><div><h3>Нет горячей воды в подъезде 3</h3><p>Меняем задвижку на стояке. Холодная вода есть.</p><span class="tag tag-cold"><svg class="icon xs" aria-hidden="true"><use href="#i-cold"/></svg>Отключение</span></div></article>
+        <article class="ev"><div class="ev-d"><b>14–16 дек</b>9:00–17:00</div><div><h3>Ремонт лифта в подъезде 7</h3><p>Грузовой лифт не работает, пассажирский ходит.</p><span class="tag tag-fire"><svg class="icon xs" aria-hidden="true"><use href="#i-wrench"/></svg>Идут работы</span></div></article>
+        <article class="ev"><div class="ev-d"><b>18 дек</b>10:00–13:00</div><div><h3>Промывка мусоропровода, подъезды 1–4</h3><p>Мусорные клапаны будут закрыты на время работ.</p><span class="tag tag-mute">Плановые</span></div></article>
+      </div>
+      <div class="card board">
+        <div class="board-h"><svg class="icon s" aria-hidden="true"><use href="#i-megaphone"/></svg>Анонсы</div>
+        <article class="ev"><div class="ev-d"><b>13 дек</b>19:40</div><div><h3>Ёлка во дворе — в субботу в 12:00 <span class="no num">А-031</span></h3><p>Ставим и наряжаем вместе. Игрушки и горячий чай — от «Очага».</p><span class="src"><svg class="icon xs" aria-hidden="true"><use href="#i-tg"/></svg>из Telegram-группы дома</span></div></article>
+        <article class="ev"><div class="ev-d"><b>12 дек</b>11:15</div><div><h3>Общее собрание собственников — голосуем в Госуслугах <span class="no num">А-030</span></h3><p>Вопросы: ремонт входных групп и шлагбаум. Голосование до 25 декабря.</p><span class="src"><svg class="icon xs" aria-hidden="true"><use href="#i-tg"/></svg>из Telegram-группы дома</span></div></article>
+        <article class="ev"><div class="ev-d"><b>10 дек</b>09:00</div><div><h3>Реагент на дорожках — с первого снега <span class="no num">А-029</span></h3><p>Двор и крыльца обрабатываем до 7 утра, чтобы утром было не скользко.</p><span class="src"><svg class="icon xs" aria-hidden="true"><use href="#i-tg"/></svg>из Telegram-группы дома</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-house">
+  <div class="wrap">
+    <div class="card house-sec">
+      <div class="house-pic">
+        <div id="house-pic"></div>
+        <div class="legend">
+          <span><i style="background:#f4e0ad"></i>Квартиры, которые уже в кабинете «Очага»</span>
+          <span><i style="background:#c4d3df"></i>Подъезд с отключением</span>
+          <span><i style="background:#f3a712;border-radius:50%"></i>Идут работы</span>
+        </div>
+      </div>
+      <div>
+        <h2 id="h-house">Наш дом — Соловьёва, 2</h2>
+        <dl class="facts">
+          <dt>Подъездов</dt><dd class="num">9</dd>
+          <dt>Квартир</dt><dd class="num">900</dd>
+          <dt>Этажей</dt><dd class="num">21</dd>
+          <dt>Мастер участка</dt><dd>Сергей Ковалёв</dd>
+          <dt>Уборка подъездов</dt><dd>ежедневно, влажная — по вторникам</dd>
+        </dl>
+        <div class="btns"><a class="btn btn-line" href="dom-solovyova-2.html">Всё о доме<svg class="icon s" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+        <div class="join">
+          <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>
+          <div><b>Совет вашего дома ищет УК?</b><p>Расскажем, как дом переходит к «Очагу» и что меняется для жителей. <a href="o-kompanii.html#perehod">Как перейти</a></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" aria-labelledby="h-flow">
+  <div class="wrap flow">
+    <div class="flow-txt">
+      <h2 class="h2" id="h-flow">Заявка не теряется</h2>
+      <p>Вы оставляете заявку с фото — она получает номер. Мастер отмечает каждый шаг кнопкой в своём боте, и вы видите время: когда назначили, когда вышел, когда закончил.</p>
+      <p>Каждый шаг приходит в Telegram или MAX. В конце — фото «до и после» и ваша оценка.</p>
+      <div class="btns"><a class="btn btn-fire" href="app.html#new">Вызвать мастера</a><a class="btn btn-line" href="app.html#req/0142">Как это выглядит</a></div>
+    </div>
+    <div>
+      <ol class="steps6" aria-label="Шаги заявки № 0142, пример">
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></div><b>Принята</b><span class="t num">12:04 · № 0142</span></li>
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></div><b>Мастер назначен</b><span class="t num">12:06</span></li>
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></div><b>Мастер в пути</b><span class="t num">13:50</span></li>
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></div><b>На месте</b><span class="t num">14:12</span></li>
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div><b>Выполнена</b><span class="t num">14:40</span></li>
+        <li><div class="tl"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><b>Ваша оценка</b><span class="t">5 из 5</span></li>
+      </ol>
+      <p class="flow-note"><svg class="icon s" aria-hidden="true"><use href="#i-bell"/></svg>Пример заявки: смеситель на кухне, кв. 214.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" aria-labelledby="h-pay">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-pay">Оплата и показания</h2><p>Квитанций две: ЕПД от МосОблЕИРЦ и отдельная квитанция «Очага».</p></div><a class="more" href="oplata.html">Как читать квитанцию <svg class="icon s" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <div class="pay">
+      <div class="card">
+        <div class="who"><svg class="icon s" aria-hidden="true"><use href="#i-gauge"/></svg>МосОблЕИРЦ</div>
+        <h3>Показания счётчиков и ЕПД</h3>
+        <p>Показания воды и электричества передают в личном кабинете МосОблЕИРЦ. Там же оплачивают единый платёжный документ.</p>
+        <div class="btns"><a class="btn btn-line" href="https://мособлеирц.рф/" rel="noopener">Передать показания<svg class="icon s" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </div>
+      <div class="card">
+        <div class="who"><svg class="icon s" aria-hidden="true"><use href="#i-receipt"/></svg>УК «Очаг»</div>
+        <h3>Квитанция «Очага»</h3>
+        <p>Приходит в почтовый ящик вашего подъезда. Скоро её можно будет посмотреть и оплатить в кабинете жителя.</p>
+        <div class="btns"><span class="btn" aria-disabled="true">Оплата онлайн — скоро</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="h-faq">Частые вопросы</h2><a class="more" href="zhitelyam.html#faq">Все вопросы <svg class="icon s" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <div class="faq">
+      <details><summary>Как попасть в кабинет жителя?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Войдите по номеру телефона и отсканируйте QR-код на двери своего подъезда — так кабинет привяжется к вашей квартире. Пароль не нужен.</p></div></details>
+      <details><summary>Сколько стоит вызов мастера?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Ремонт общего имущества — стояков, щитков, лифтов, подъездов — входит в плату за содержание дома. Работы внутри квартиры после крана или автомата — платные, цены в разделе <a href="uslugi.html">Услуги</a>.</p></div></details>
+      <details><summary>Как оформить пропуск для гостя на машине?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Через приложение «Вездеход»: гость въезжает через шлагбаум по номеру машины. <a href="zhitelyam.html#propusk">Пошагово</a>.</p></div></details>
+      <details><summary>Кто отвечает, если затопили соседи сверху?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Сначала остановите воду и вызовите аварийную. Мастер составит акт о заливе — он нужен, чтобы получить возмещение от виновника или страховой.</p></div></details>
+      <details><summary>Где посмотреть отчёт о работе УК?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a"><p>Годовые отчёты, тарифы и договор управления — в разделе <a href="dokumenty.html">Документы</a> и в ГИС ЖКХ.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 class="vh" id="h-contact">Связь с «Очагом»</h2>
+    <div class="card contact-band">
+      <div><h3>Аварийная · круглосуточно</h3><a class="big num" href="tel:+74950000000">+7 (495) 000-00-00</a><p>Протечки, нет света, застрял лифт.</p></div>
+      <div><h3>Офис «Очага»</h3><a class="big num" href="tel:+74950000001">+7 (495) 000-00-01</a><p>пн–пт 9:00–18:00 · Соловьёва, 2, подъезд 1, первый этаж</p></div>
+      <div><h3>Чаты дома</h3><div class="btns"><a class="btn btn-line" href="novosti.html#podpiska"><svg class="icon s" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-line" href="novosti.html#podpiska"><svg class="icon s" aria-hidden="true"><use href="#i-chat"/></svg>MAX</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot glaze-ground">
+  <div class="wrap">
+    <div class="sf-grid">
+      <div>
+        <a class="st-logo" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Очаг</b><small>управляющая компания</small></span></a>
+        <p>Управляем домом на ул. Соловьёва, 2 в Балашихе. Свои мастера, своя аварийная служба, заявки со статусами.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <ul><li><a href="dom-solovyova-2.html">Наш дом</a></li><li><a href="novosti.html">Новости</a></li><li><a href="oplata.html">Оплата</a></li><li><a href="uslugi.html">Услуги</a></li><li><a href="zhitelyam.html">Жителям</a></li></ul>
+      </div>
+      <div>
+        <h3>Компания</h3>
+        <ul><li><a href="dokumenty.html">Документы</a></li><li><a href="o-kompanii.html">О компании</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="app.html">Кабинет жителя</a></li></ul>
+      </div>
+      <div>
+        <h3>Аварийная, круглосуточно</h3>
+        <a class="sf-tel num" href="tel:+74950000000">+7 (495) 000-00-00</a>
+        <h3 style="margin-top:18px">Офис</h3>
+        <a class="num" href="tel:+74950000001">+7 (495) 000-00-01</a>
+        <p style="margin-top:4px">пн–пт 9:00–18:00 · Соловьёва, 2, подъезд 1</p>
+      </div>
+    </div>
+    <div class="sf-bot">
+      <span>© 2026 УК «Очаг». Реквизиты и лицензия — в разделе <a href="dokumenty.html">Документы</a>.</span>
+      <span><a href="politika.html">Политика обработки персональных данных</a> · <a href="https://dom.gosuslugi.ru/" rel="noopener">ГИС ЖКХ</a></span>
+      <span>Прототип: телефоны, имена, цифры и сроки — для примера.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
