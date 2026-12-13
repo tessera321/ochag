@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e4d3b">
+<title>Очаг — Соловьёва, 2</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ochag.css">
+<script src="assets/icons.js"></script>
+<script src="assets/house.js"></script>
+<style>
+  body { min-height: 100dvh; }
+  .app { max-width: 460px; margin: 0 auto; min-height: calc(100dvh - 32px); background: var(--tin); position: relative; padding-bottom: 96px; }
+  @media (min-width: 760px) {
+    body { background: #dfe6e1; }
+    .app { margin: 24px auto; min-height: auto; border-radius: 24px; overflow: clip; box-shadow: var(--shadow-2); }
+  }
+
+  /* шапка — стена из зелёных изразцов */
+  .top {
+    background-color: var(--glaze);
+    background-image: url('assets/tile.svg'); background-size: 128px 128px;
+    color: var(--on-glaze); padding: 16px 16px 20px;
+  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .addr { font-size: var(--fs-s); color: var(--on-glaze-2); margin-top: 2px; }
+  .sos {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px;
+    border-radius: 12px; border: 0; background: var(--cinnabar); color: #fff; font-weight: 600; font-size: var(--fs-s); cursor: pointer;
+    box-shadow: 0 3px 10px rgba(80, 14, 4, 0.35);
+  }
+  .sos:hover { background: var(--cinnabar-press); }
+  .top h1 { font-size: var(--fs-2xl); font-weight: 700; margin-top: 18px; line-height: 1.15; }
+  .top .sub { color: var(--on-glaze-2); margin-top: 6px; font-size: var(--fs-s); }
+
+  .wrap { padding: 0 16px; }
+  .section { margin-top: 28px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .sec-head h2 { font-size: var(--fs-l); font-weight: 700; }
+  .sec-head a { font-size: var(--fs-s); font-weight: 600; color: var(--glaze); text-decoration: none; }
+  .sec-head a:hover { text-decoration: underline; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+
+  /* полоса активной заявки — только следующий шаг */
+  .live {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+    margin: -10px 16px 0; padding: 14px 16px; position: relative; text-decoration: none; color: inherit;
+    transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+  .live:hover { box-shadow: var(--shadow-2); }
+  .live:active { transform: scale(0.99); }
+  .live .t { font-size: var(--fs-l); font-weight: 700; line-height: 1.2; }
+  .live .when { font-size: var(--fs-s); color: var(--ink-2); }
+  .live .when b { color: var(--ink); }
+  .live .icon { color: var(--ink-3); grid-row: 1 / span 3; grid-column: 2; }
+
+  /* изразцы статуса */
+  .tiles { display: flex; gap: 4px; margin-top: 8px; }
+  .tiles i { width: 22px; height: 8px; border-radius: 2px; background: var(--surface-2); border: 1px solid var(--line); }
+  .tiles i.done { background: var(--glaze); border-color: var(--glaze); }
+  .tiles i.now { background: var(--fire); border-color: var(--fire-press); animation: warm 1.6s var(--ease) infinite alternate; }
+  @keyframes warm { from { box-shadow: 0 0 0 0 rgba(243,167,18,0); } to { box-shadow: 0 0 0 4px rgba(243,167,18,0.25); } }
+
+  .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-card); }
+  .notice.cold { background: var(--cold-soft); color: #22394a; border: 1px solid #c8d7e2; }
+  .notice .icon { margin-top: 1px; }
+  .notice b { display: block; font-size: var(--fs-m); }
+  .notice span { font-size: var(--fs-s); }
+
+  .house { padding: 16px; }
+  .house-svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: var(--fs-xs); color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .house-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; }
+  .house-meta h2 { font-size: var(--fs-l); }
+
+  .cta { margin-top: 16px; }
+  .cta .btn { width: 100%; min-height: 60px; font-size: var(--fs-l); }
+  .cta p { text-align: center; margin-top: 8px; font-size: var(--fs-s); color: var(--ink-2); }
+
+  .rows { overflow: hidden; }
+  .row {
+    display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px;
+    padding: 12px 14px; min-height: 64px; color: inherit; text-decoration: none; background: none; border: 0; width: 100%; text-align: left; cursor: pointer;
+    transition: background 140ms var(--ease);
+  }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row:hover { background: #f7f9f6; }
+  .row .ico { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; background: var(--surface-2); color: var(--glaze); }
+  .row b { display: block; font-weight: 600; font-size: var(--fs-m); line-height: 1.25; }
+  .row small { display: block; font-size: var(--fs-s); color: var(--ink-2); }
+  .row > .icon { color: var(--ink-3); }
+
+  .feed article { padding: 14px 16px; }
+  .feed article + article { border-top: 1px solid var(--line); }
+  .feed .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--ink-2); margin-bottom: 6px; }
+  .feed h3 { font-size: var(--fs-m); font-weight: 600; line-height: 1.3; }
+  .feed p { font-size: var(--fs-s); color: var(--ink-2); margin-top: 4px; }
+  .src { display: inline-flex; align-items: center; gap: 4px; }
+
+  .person { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; padding: 14px 16px; }
+  .ava { width: 52px; height: 52px; border-radius: 10px; background: var(--glaze); color: var(--on-glaze); display: grid; place-items: center; font-weight: 700; font-size: var(--fs-l); position: relative; }
+  .ava::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,0.18); border-radius: 7px; }
+  .person-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .person-actions .btn { min-height: 46px; font-size: var(--fs-s); }
+
+  .foot { margin-top: 32px; padding: 20px 16px 8px; font-size: var(--fs-s); color: var(--ink-2); border-top: 1px solid var(--line); }
+  .foot p + p { margin-top: 6px; }
+  .foot a { color: var(--ink-2); }
+
+  /* нижняя навигация */
+  .tabbar {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; z-index: 20;
+    display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-top: 1px solid var(--line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 760px) { .tabbar { border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px rgba(22,34,29,0.08); } }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 56px; border-radius: 10px; text-decoration: none; color: var(--ink-3); font-size: 0.75rem; font-weight: 600; position: relative; }
+  .tab:hover { color: var(--ink); background: var(--tin); }
+  .tab[aria-current="page"] { color: var(--glaze); }
+  .tab[aria-current="page"]::before { content: ""; position: absolute; top: -6px; width: 28px; height: 4px; border-radius: 0 0 3px 3px; background: var(--fire); }
+  .badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--fire); color: var(--fire-ink); font-size: 0.75rem; display: grid; place-items: center; font-weight: 700; }
+
+  /* экраны */
+  .bar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 100px 1fr 100px; align-items: center; min-height: 56px; padding: 4px 4px; background: var(--glaze); color: var(--on-glaze); }
+  .bar h1 { font-size: var(--fs-m); font-weight: 700; text-align: center; }
+  .bar a, .bar button { width: 48px; height: 48px; display: grid; place-items: center; color: var(--on-glaze); border-radius: 10px; background: none; border: 0; cursor: pointer; }
+  .bar a:hover, .bar button:hover { background: rgba(255,255,255,0.1); }
+  .bar .bar-sos { background: var(--cinnabar); color: #fff; width: auto; height: 40px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; justify-self: end; margin-right: 6px; font-weight: 600; font-size: var(--fs-xs); }
+  .bar .bar-sos:hover { background: var(--cinnabar-press); }
+  .screen-title { font-size: var(--fs-xl); font-weight: 700; margin: 20px 0 4px; line-height: 1.2; }
+  .lead { color: var(--ink-2); font-size: var(--fs-s); }
+
+  /* шаги новой заявки */
+  .stepper { display: flex; gap: 4px; padding: 12px 16px 0; }
+  .stepper i { flex: 1; height: 6px; border-radius: 2px; background: var(--surface-2); }
+  .stepper i.on { background: var(--glaze); }
+  .stepper i.now { background: var(--fire); }
+
+  .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .cat { min-width: 0; }
+  .cats .cat:last-child { grid-column: 1 / -1; }
+  .cat {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 64px; line-height: 1.2;
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-card); cursor: pointer; text-align: left; font-weight: 600;
+    transition: border-color 160ms var(--ease), background 160ms var(--ease);
+  }
+  .cat:hover { border-color: var(--ink-3); }
+  .cat[aria-pressed="true"] { border-color: var(--glaze); background: #eaf2ec; box-shadow: inset 0 0 0 1.5px var(--glaze); }
+  .cat .sq { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; color: #fff; }
+  .subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .danger-note { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cinnabar-soft); color: #5e1a0c; border: 1px solid #f1c4b9; }
+  .danger-note button { grid-column: 2; justify-self: start; margin-top: 8px; min-height: 44px; }
+  .field { margin-top: 18px; }
+  .field > label, .field > .lbl { display: block; font-weight: 600; margin-bottom: 8px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); padding: 4px; border-radius: 12px; gap: 4px; }
+  .seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; font-size: var(--fs-s); cursor: pointer; color: var(--ink-2); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
+  textarea, input[type="text"], input[type="tel"] { width: 100%; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); padding: 14px; font-size: var(--fs-m); line-height: 1.4; resize: vertical; }
+  textarea:hover, input:hover { border-color: var(--ink-3); }
+  textarea:focus, input:focus { outline: none; border-color: var(--glaze); box-shadow: 0 0 0 3px rgba(30,77,59,0.15); }
+  ::placeholder { color: var(--ink-3); }
+  .photos { display: flex; gap: 10px; flex-wrap: wrap; }
+  .add-photo { width: 92px; height: 92px; border-radius: var(--r-card); border: 1.5px dashed var(--line-strong); background: var(--surface); display: grid; place-items: center; align-content: center; gap: 4px; color: var(--ink-2); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+  .add-photo:hover { border-color: var(--glaze); color: var(--glaze); }
+  .thumb { width: 92px; height: 92px; border-radius: var(--r-card); overflow: hidden; position: relative; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .slots .chip { justify-content: center; border-radius: 12px; min-height: 52px; white-space: normal; text-align: center; line-height: 1.2; }
+  .summary { margin-top: 18px; padding: 4px 16px; }
+  .summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; }
+  .summary dt, .summary dd { padding: 10px 0; border-top: 1px solid var(--line); margin: 0; font-size: var(--fs-s); }
+  .summary dt:first-of-type, .summary dd:first-of-type { border-top: 0; }
+  .summary dt { color: var(--ink-2); }
+  .summary dd { font-weight: 600; text-align: right; }
+  .sticky-foot { position: sticky; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--tin) 70%, rgba(242,244,239,0)); margin-top: 16px; }
+
+  /* трекер */
+  .next {
+    margin-top: 16px; padding: 18px 16px; border-radius: var(--r-card); background: var(--glaze); color: var(--on-glaze);
+    background-image: url('assets/tile.svg'); background-size: 128px 128px;
+  }
+  .next .t { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; }
+  .next .w { margin-top: 6px; color: var(--on-glaze-2); }
+  .next .w b { color: #fff; }
+  .next.done { background-color: #eaf2ec; color: var(--ink); background-image: none; border: 1px solid #cfe0d5; }
+  .next.done .w { color: var(--ink-2); }
+  .next.done .w b { color: var(--ink); }
+
+  .steps { list-style: none; margin: 0; padding: 6px 16px; }
+  .step { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; position: relative; }
+  .step::before { content: ""; position: absolute; left: 13px; top: 38px; bottom: -8px; width: 2px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .step.done::before { background: var(--glaze); }
+  .mk { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; position: relative; z-index: 1; }
+  .step.done .mk { background: var(--glaze); border-color: var(--glaze); color: #fff; }
+  .step.now .mk { background: var(--fire); border-color: var(--fire-press); animation: warm 1.6s var(--ease) infinite alternate; }
+  .step.now .mk::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--fire-ink); }
+  .step b { display: block; font-weight: 600; line-height: 1.3; }
+  .step.todo b { color: var(--ink-3); font-weight: 500; }
+  .step small { display: block; color: var(--ink-2); font-size: var(--fs-s); }
+  .step time { font-size: var(--fs-s); color: var(--ink-2); font-weight: 600; padding-top: 2px; }
+  .step.todo time { color: var(--ink-3); font-weight: 500; }
+
+  .sla { padding: 14px 16px; }
+  .sla-top { display: flex; justify-content: space-between; font-size: var(--fs-s); gap: 12px; }
+  .sla-bar { margin-top: 10px; height: 10px; border-radius: 3px; background: var(--surface-2); overflow: hidden; display: flex; gap: 2px; }
+  .sla-bar i { flex: 1; background: var(--surface-2); }
+  .sla-bar i.u { background: var(--glaze-mid); }
+  .sla-bar i.w { background: var(--fire); }
+
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ba figure { margin: 0; }
+  .ba svg { width: 100%; aspect-ratio: 1; border-radius: 12px; display: block; }
+  .ba figcaption { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 6px; font-weight: 600; }
+  .stars { display: flex; gap: 6px; }
+  .stars button { width: 48px; height: 48px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; color: var(--ink-3); }
+  .stars button.on { background: var(--fire); border-color: var(--fire-press); color: var(--fire-ink); }
+  .stars button.on .icon { fill: var(--fire-ink); }
+  .demo { margin-top: 20px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line-strong); font-size: var(--fs-xs); color: var(--ink-2); }
+  .demo button { margin-left: auto; }
+
+  /* список заявок */
+  .tabs { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .req { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; padding: 14px; align-items: center; text-decoration: none; color: inherit; }
+  .req + .req { border-top: 1px solid var(--line); }
+  .req:hover { background: #f7f9f6; }
+  .req .sq { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; color: #fff; }
+  .req b { display: block; font-weight: 600; line-height: 1.25; }
+  .req small { color: var(--ink-2); font-size: var(--fs-s); }
+  .req .r { text-align: right; display: grid; gap: 4px; justify-items: end; }
+  .rated { display: inline-flex; align-items: center; gap: 4px; color: #8a5a06; font-weight: 600; }
+  .rated .icon { fill: var(--fire); stroke: #b07800; }
+
+  .explain { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cobalt-soft); color: #1f3672; font-size: var(--fs-s); margin-top: 16px; }
+
+  .ent-panel { padding: 16px; }
+  .ent-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .ent-head h3 { font-size: var(--fs-l); }
+  .facts { display: grid; grid-template-columns: 1fr; margin-top: 8px; }
+  .fact { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .fact:first-child { border-top: 0; }
+  .fact .icon { color: var(--glaze); margin-top: 1px; }
+  .fact b { display: block; font-weight: 600; font-size: var(--fs-s); }
+  .fact span { font-size: var(--fs-s); color: var(--ink-2); }
+  .ent-pick { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+  .ent-pick .chip { min-width: 0; min-height: 44px; justify-content: center; padding: 0; border-radius: 8px; }
+
+  .switch { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; }
+  .switch + .switch { border-top: 1px solid var(--line); }
+  .switch b { font-weight: 600; display: block; }
+  .switch small { color: var(--ink-2); font-size: var(--fs-s); }
+  .tg { width: 52px; height: 32px; border-radius: 16px; background: var(--line-strong); border: 0; position: relative; cursor: pointer; transition: background 160ms var(--ease); }
+  .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 13px; background: #fff; box-shadow: var(--shadow-1); transition: transform 200ms var(--ease); }
+  .tg[aria-checked="true"] { background: var(--glaze); }
+  .tg[aria-checked="true"]::after { transform: translateX(20px); }
+
+  .bill { padding: 16px; }
+  .bill .sum { font-size: var(--fs-2xl); font-weight: 700; margin-top: 4px; }
+
+  /* аварийное окно */
+  dialog.sheet { border: 0; padding: 0; width: min(460px, 100%); max-width: 100%; margin: auto auto 0; border-radius: 20px 20px 0 0; background: var(--surface); color: var(--ink); }
+  dialog.sheet::backdrop { background: rgba(22, 34, 29, 0.55); }
+  dialog.sheet[open] { animation: up 260ms var(--ease); }
+  @keyframes up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  @media (min-width: 760px) { dialog.sheet { margin: auto; border-radius: 20px; } }
+  .sheet-in { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .sheet-in h2 { font-size: var(--fs-xl); }
+  .sheet-in .btn { width: 100%; margin-top: 10px; }
+  .sheet-close { width: 44px; height: 44px; border-radius: 10px; border: 0; background: var(--surface-2); display: grid; place-items: center; cursor: pointer; }
+  .big-call { min-height: 68px !important; font-size: var(--fs-l) !important; }
+  .big-call small { display: block; font-weight: 500; font-size: var(--fs-s); opacity: 0.9; }
+
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: var(--fs-s); transition: all 240ms var(--ease); z-index: 50; max-width: 420px; width: calc(100% - 32px); display: flex; gap: 10px; align-items: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .toast .icon { color: var(--fire); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav class="proto-bar" aria-label="Экраны прототипа">
+  <span class="lbl"><span class="long">Прототип · данные для примера</span><span class="short">Пример</span></span>
+  <a href="index.html">Сайт</a>
+  <a href="app.html" aria-current="page">Житель</a>
+  <a href="master.html">Мастер</a>
+  <a href="director.html">Директор</a>
+</nav>
+
+<div class="app" id="app"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Разделы">
+  <a class="tab" href="#home" data-tab="home"><svg class="icon"><use href="#i-home"/></svg>Дом</a>
+  <a class="tab" href="#requests" data-tab="requests"><svg class="icon"><use href="#i-list"/></svg>Заявки<span class="badge" id="badge">1</span></a>
+  <a class="tab" href="#news" data-tab="news"><svg class="icon"><use href="#i-megaphone"/></svg>Анонсы</a>
+  <a class="tab" href="#profile" data-tab="profile"><svg class="icon"><use href="#i-user"/></svg>Профиль</a>
+</nav>
+
+<dialog class="sheet" id="sos" aria-labelledby="sos-t">
+  <div class="sheet-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="sos-t">Авария?</h2><button class="sheet-close" data-close aria-label="Закрыть"><svg class="icon s"><use href="#i-x"/></svg></button></div>
+    <p class="muted small" style="margin-top:6px;max-width:32ch">Топят соседи, искрит проводка, застряли в лифте — звоните. Диспетчер на связи круглосуточно.</p>
+    <a class="btn btn-danger big-call" href="tel:+74950000000" style="margin-top:16px"><svg class="icon"><use href="#i-phone"/></svg><span>Аварийная служба<small class="num">+7 (495) 000-00-00</small></span></a>
+    <a class="btn btn-line" href="#new/emergency" data-close><svg class="icon s"><use href="#i-camera"/></svg>Отправить аварийную заявку с фото</a>
+    <p class="xs muted" style="margin-top:14px">Запах газа — звоните <a href="tel:104"><b>104</b></a>. Пожар — <a href="tel:101"><b>101</b></a>. Единый номер — <a href="tel:112"><b>112</b></a>.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon s"><use href="#i-check"/></svg><span></span></div>
+
+<script>
+const FLAT = 214;
+// квартиры, уже подключённые к «Очагу» (пример: 312 из 900)
+const CONNECTED = (() => { const set = new Set(); let x = 7; while (set.size < 312) { x = (x * 16807) % 2147483647; set.add(1 + x % 900); } return set; })();
+const fi = flatInfo(FLAT);
+const CATS = {
+  plumb:   { name: 'Сантехника', icon: 'drop',  color: 'var(--cat-plumb)', subs: ['Течёт кран или смеситель', 'Засор', 'Протечка под ванной', 'Нет воды', 'Слабый напор'] },
+  electric:{ name: 'Электрика',  icon: 'bolt',  color: 'var(--cat-electric)', subs: ['Нет света в квартире', 'Не горит свет в подъезде', 'Искрит розетка', 'Выбивает автомат'] },
+  heat:    { name: 'Отопление',  icon: 'heat',  color: 'var(--cat-heat)', subs: ['Холодные батареи', 'Течёт батарея', 'Шумит отопление'] },
+  lift:    { name: 'Лифт',       icon: 'lift',  color: 'var(--cat-lift)', subs: ['Лифт не едет', 'Не открываются двери', 'Не работает кнопка'] },
+  door:    { name: 'Домофон и двери', icon: 'door', color: 'var(--cat-door)', subs: ['Не работает домофон', 'Не закрывается дверь подъезда', 'Нужен ключ'] },
+  clean:   { name: 'Уборка',     icon: 'broom', color: 'var(--cat-clean)', subs: ['Грязно в подъезде', 'Мусор во дворе', 'Наледь на крыльце'] },
+  other:   { name: 'Другое',     icon: 'dots',  color: 'var(--cat-other)', subs: [] }
+};
+const STEPS = [
+  { t: 'Заявка принята', who: 'Диспетчер Анна' },
+  { t: 'Мастер назначен', who: 'Сергей Иванов, сантехник' },
+  { t: 'Мастер в пути', who: 'Идёт из мастерской во дворе' },
+  { t: 'Мастер на месте', who: 'Работает в квартире' },
+  { t: 'Работа выполнена', who: 'Фото «до» и «после» ниже' }
+];
+const state = {
+  reqs: [
+    { id: '0142', cat: 'plumb', title: 'Течёт смеситель на кухне', where: `кв. ${FLAT}`, step: 2, times: ['13:52', '13:58', '14:21'], eta: '14:40', created: 'Сегодня, 13:52', deadline: '18:00', usedPct: 12 },
+    { id: '0127', cat: 'electric', title: 'Не горит свет на 4 этаже', where: 'подъезд 3', step: 5, done: true, rated: 5, times: [], created: '9 декабря', deadline: '' },
+    { id: '0098', cat: 'lift', title: 'Лифт не закрывает двери', where: 'подъезд 3', step: 5, done: true, rated: 4, times: [], created: '28 ноября', deadline: '' },
+    { id: '0061', cat: 'door', title: 'Нужен второй брелок от домофона', where: `кв. ${FLAT}`, step: 5, done: true, rated: 5, times: [], created: '3 ноября', deadline: '' }
+  ],
+  draft: null,
+  entrance: fi.entrance,
+  newsFilter: 'all',
+  reqTab: 'active',
+  notif: { push: true, tg: true, max: false }
+};
+const NEWS = [
+  { id: 'А-031', type: 'off', tag: 'Подъезд 3', date: 'Сегодня', title: 'Нет горячей воды до 18:00', text: 'Плановая промывка стояков горячей воды. Холодная вода есть. Если к 18:30 горячей воды нет — оставьте заявку.' },
+  { id: 'А-030', type: 'work', tag: 'Подъезд 7', date: 'Вчера', title: 'Ремонт грузового лифта до 16 декабря', text: 'Меняем тросы. Пассажирский лифт работает. Если нужна помощь с тяжёлыми вещами — напишите в заявку, поможем.' },
+  { id: 'А-029', type: 'meet', tag: 'Весь дом', date: '11 декабря', title: 'Голосуем за камеры во дворе', text: 'Общее собрание собственников идёт на Госуслугах до 25 декабря. Как проголосовать за 3 минуты — в инструкции.' },
+  { id: 'А-028', type: 'yard', tag: 'Двор', date: '10 декабря', title: 'Расчистка парковки в ночь на 15 декабря', text: 'С 23:00 до 05:00 убираем снег у подъездов 1–4. Пожалуйста, переставьте машины к шлагбауму.' },
+  { id: 'А-027', type: 'work', tag: 'Подъезды 1–5', date: '8 декабря', title: 'Новые светильники на этажах 1–5', text: 'Поставили светильники с датчиком движения. Если где-то не горит — нажмите «Вызвать мастера», категория «Электрика».' }
+];
+const NEWS_TYPES = { all: 'Все', off: 'Отключения', work: 'Работы', meet: 'Собрания', yard: 'Двор' };
+const NEWS_TAG = { off: 'tag-cold', work: 'tag-fire', meet: 'tag-cobalt', yard: 'tag-green' };
+
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const ic = (n, c = '') => `<svg class="icon ${c}"><use href="#i-${n}"/></svg>`;
+const active = () => state.reqs.filter(r => !r.done);
+function toast(msg) { const t = $('#toast'); t.querySelector('span').textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+function tilesHTML(step) { return `<span class="tiles" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i < step ? 'done' : i === step ? 'now' : ''}"></i>`).join('')}</span>`; }
+
+/* ---------- Главная ---------- */
+function home() {
+  const a = active()[0];
+  const live = a ? `
+    <a class="card live" href="#req/${a.id}">
+      <span class="t">${STEPS[a.step].t}</span>
+      <span class="when num">№ ${a.id} · ${CATS[a.cat].name} · ${a.step < 3 ? `примерно в <b>${a.eta}</b>` : 'идёт работа'}</span>
+      ${ic('right')}
+      ${tilesHTML(a.step)}
+    </a>` : '';
+  return `
+  <header class="top">
+    <div class="top-row">
+      <a class="logo" href="#home" aria-label="Очаг, главная"><svg viewBox="0 0 40 40"><use href="#logo"/></svg><span><b>Очаг</b><span class="addr num" style="display:block">Соловьёва, 2 · кв. ${FLAT}</span></span></a>
+      <button class="sos" data-sos>${ic('phone', 's')}Авария</button>
+    </div>
+    <h1>Добрый день!</h1>
+    <p class="sub">${a ? 'Мастер уже занимается вашей заявкой.' : 'В доме всё спокойно.'} В подъезде ${fi.entrance} сегодня нет горячей воды.</p>
+  </header>
+  ${live}
+  <div class="wrap">
+    <div class="cta">
+      <a class="btn btn-fire" href="#new">${ic('wrench')}Вызвать мастера</a>
+      <p>Сантехник, электрик, лифт, уборка — статус видно по шагам</p>
+    </div>
+
+    <section class="section card house" aria-labelledby="h-house">
+      <div class="house-meta"><h2 id="h-house">Мой дом</h2><a class="small" href="#house" style="font-weight:600;color:var(--glaze);text-decoration:none">Подъезды ${ic('right', 'xs')}</a></div>
+      <div id="facade"></div>
+      <div class="legend">
+        <span><i style="background:var(--fire);outline:1.5px solid var(--ink);outline-offset:1px"></i>Ваша квартира — греется, пока идёт заявка</span>
+        <span><i style="background:#f4e0ad"></i>Соседи уже в «Очаге» — <b class="num" style="color:var(--ink)">312</b> из 900</span>
+        <span><i style="background:#c4d3df"></i>Подъезд ${fi.entrance}: нет горячей воды до 18:00</span>
+        <span><i style="background:var(--fire);border-radius:50%"></i>Идут работы</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><h2>Быстро</h2></div>
+      <div class="card rows">
+        <a class="row" href="https://мособлеирц.рф/" target="_blank" rel="noopener"><span class="ico">${ic('gauge', 's')}</span><span><b>Передать показания</b><small>В личном кабинете МосОблЕИРЦ, до 25 числа</small></span>${ic('right', 's')}</a>
+        <button class="row" data-toast="Откроется приложение «Вездеход»: Пропуска → Гостевой → номер машины"><span class="ico">${ic('car', 's')}</span><span><b>Пропуск для гостя</b><small>Шлагбаум открывается через «Вездеход»</small></span>${ic('right', 's')}</button>
+        <a class="row" href="#profile"><span class="ico">${ic('receipt', 's')}</span><span><b>Квитанция «Очага»</b><small class="num">Декабрь · 2 340,00 ₽</small></span>${ic('right', 's')}</a>
+        <button class="row" data-toast="Откроется чат дома в Telegram или MAX — на выбор"><span class="ico">${ic('chat', 's')}</span><span><b>Чат дома</b><small>Telegram и MAX</small></span>${ic('right', 's')}</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><h2>Сегодня в доме</h2><a href="#news">Все анонсы</a></div>
+      <div class="card feed">${NEWS.slice(0, 3).map(newsItem).join('')}</div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><h2>Ваш мастер участка</h2></div>
+      <div class="card person">
+        <div class="ava" aria-hidden="true">СИ</div>
+        <div><b>Сергей Иванов</b><div class="small muted">Сантехник · подъезды 1–5 · пн–сб, 8:00–20:00</div></div>
+        <div class="person-actions">
+          <a class="btn btn-line" href="#new">${ic('wrench', 's')}Заявка</a>
+          <button class="btn btn-line" data-toast="Звонок пойдёт через номер УК — ваш телефон мастер не видит">${ic('phone', 's')}Позвонить</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  ${footer()}`;
+}
+function newsItem(n) {
+  return `<article><div class="meta"><span class="tag ${NEWS_TAG[n.type]}">${n.tag}</span><span class="num">${n.id}</span><span>·</span><span>${n.date}</span></div><h3>${n.title}</h3><p>${n.text}</p></article>`;
+}
+function footer() {
+  return `<footer class="foot">
+    <p><b style="color:var(--ink)">УК «Очаг»</b> · Балашиха, ул. Соловьёва, 2, офис в подъезде 1</p>
+    <p>Приём жителей: вт 17:00–20:00, сб 10:00–13:00 · <span class="num">+7 (495) 000-00-01</span></p>
+    <p><a href="#">Лицензия и документы</a> · <a href="#">Дом в ГИС ЖКХ</a> · <a href="#">Политика персональных данных</a></p>
+  </footer>`;
+}
+
+/* ---------- Новая заявка ---------- */
+function newReq(emergency) {
+  const d = state.draft || (state.draft = { step: 0, cat: emergency ? 'plumb' : null, sub: emergency ? 'Протечка с потолка' : null, where: 'flat', text: '', photos: 0, slot: null, emergency: !!emergency });
+  const head = `<div class="bar"><a href="${d.step ? 'javascript:void 0' : '#home'}" data-back aria-label="Назад">${ic('left')}</a><h1>${d.emergency ? 'Аварийная заявка' : 'Новая заявка'}</h1><span></span></div>
+    <div class="stepper" aria-label="Шаг ${d.step + 1} из 3">${[0, 1, 2].map(i => `<i class="${i < d.step ? 'on' : i === d.step ? 'now' : ''}"></i>`).join('')}</div>`;
+  let body = '';
+  if (d.step === 0) {
+    const c = d.cat && CATS[d.cat];
+    body = `<h2 class="screen-title">Что случилось?</h2><p class="lead">Выберите, кто нужен. Остальное спросим дальше.</p>
+      <div class="cats" role="group" aria-label="Категория">${Object.entries(CATS).map(([k, v]) => `
+        <button class="cat" aria-pressed="${d.cat === k}" data-cat="${k}"><span class="sq" style="background:${v.color}">${ic(v.icon)}</span>${v.name}</button>`).join('')}
+      </div>
+      ${c && c.subs.length ? `<div class="field"><span class="lbl">Точнее</span><div class="subs">${c.subs.map(s => `<button class="chip" aria-pressed="${d.sub === s}" data-sub="${s}">${s}</button>`).join('')}</div></div>` : ''}
+      <div class="danger-note">${ic('alert')}<div><b>Топят, искрит, застряли в лифте?</b><div class="small">Это авария — быстрее позвонить.</div></div><button class="btn btn-danger" data-sos>${ic('phone', 's')}Аварийная служба</button></div>`;
+  } else if (d.step === 1) {
+    body = `<h2 class="screen-title">Где и что именно</h2><p class="lead">${CATS[d.cat].name}${d.sub ? ' · ' + d.sub : ''}</p>
+      <div class="field"><span class="lbl">Где</span><div class="seg" role="group">
+        <button aria-pressed="${d.where === 'flat'}" data-where="flat">Кв. ${FLAT}</button>
+        <button aria-pressed="${d.where === 'ent'}" data-where="ent">Подъезд ${fi.entrance}</button>
+        <button aria-pressed="${d.where === 'yard'}" data-where="yard">Двор</button></div></div>
+      <div class="field"><label for="txt">Опишите своими словами</label><textarea id="txt" rows="3" placeholder="Например: капает из-под смесителя на кухне, подставили таз">${d.text}</textarea></div>
+      <div class="field"><span class="lbl">Фото <span class="muted" style="font-weight:400">— мастер возьмёт нужные детали</span></span><div class="photos">
+        ${Array.from({ length: d.photos }, (_, i) => `<div class="thumb">${photoSVG(i)}</div>`).join('')}
+        ${d.photos < 3 ? `<button class="add-photo" data-photo>${ic('camera')}Добавить</button>` : ''}</div></div>`;
+  } else {
+    const slots = d.emergency ? ['Как можно скорее'] : ['Сегодня 14:00–16:00', 'Сегодня 16:00–18:00', 'Завтра 09:00–12:00', 'Завтра 12:00–15:00'];
+    body = `<h2 class="screen-title">Когда удобно?</h2><p class="lead">Мастер придёт в это окно и напишет, когда выйдет.</p>
+      <div class="field"><div class="slots">${slots.map(s => `<button class="chip" aria-pressed="${d.slot === s}" data-slot="${s}">${s}</button>`).join('')}</div></div>
+      <div class="card summary"><dl>
+        <dt>Что</dt><dd>${CATS[d.cat].name}${d.sub ? ', ' + d.sub.toLowerCase() : ''}</dd>
+        <dt>Где</dt><dd>${d.where === 'flat' ? `Кв. ${FLAT}, подъезд ${fi.entrance}, ${fi.floor} этаж` : d.where === 'ent' ? `Подъезд ${fi.entrance}` : 'Двор'}</dd>
+        <dt>Фото</dt><dd class="num">${d.photos ? d.photos + ' шт.' : 'нет'}</dd>
+        <dt>Связь</dt><dd class="num">+7 ••• •••-••-47</dd></dl></div>
+      <p class="xs muted" style="margin-top:12px">Мастеру уходят номер заявки, адрес и суть. Ваш телефон он не видит — звонок идёт через номер УК.</p>`;
+  }
+  const can = d.step === 0 ? !!d.cat : d.step === 1 ? true : !!d.slot;
+  const label = d.step < 2 ? 'Дальше' : 'Отправить заявку';
+  return `${head}<div class="wrap">${body}</div>
+    <div class="sticky-foot"><button class="btn btn-fire btn-block" data-next ${can ? '' : 'disabled'}>${label}${d.step < 2 ? ic('right', 's') : ic('send', 's')}</button></div>`;
+}
+function photoSVG(i) {
+  const tones = [['#c9d6df', '#7c93a6'], ['#d9cdb8', '#9a8463'], ['#cfd9d2', '#6f8a7c']][i % 3];
+  return `<svg viewBox="0 0 92 92" aria-label="Фото ${i + 1}"><rect width="92" height="92" fill="${tones[0]}"/><path d="M0 70 30 48l18 14 16-10 28 20v20H0Z" fill="${tones[1]}" opacity=".7"/><rect x="34" y="22" width="24" height="8" rx="3" fill="${tones[1]}"/><path d="M46 30v14" stroke="${tones[1]}" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="52" r="3" fill="#2c4fa3"/></svg>`;
+}
+
+/* ---------- Трекер ---------- */
+function track(id) {
+  const r = state.reqs.find(x => x.id === id) || state.reqs[0];
+  const c = CATS[r.cat];
+  const done = r.step >= 5;
+  const nextT = done ? 'Работа выполнена' : STEPS[r.step].t;
+  const nextW = done ? 'Проверьте и оцените работу мастера' : r.step <= 2 ? `будет примерно в <b class="num">${r.eta}</b> · Сергей Иванов` : r.step === 3 ? 'мастер в квартире, работает' : '';
+  const steps = STEPS.map((s, i) => {
+    const cls = i < r.step || done ? 'done' : i === r.step ? 'now' : 'todo';
+    const t = r.times[i] || (i === 3 && r.step < 3 ? '≈' + r.eta : '');
+    return `<li class="step ${cls}"><span class="mk">${cls === 'done' ? ic('check', 'xs') : ''}</span><span><b>${s.t}</b>${cls !== 'todo' ? `<small>${s.who}</small>` : ''}</span><time class="num">${t}</time></li>`;
+  }).join('');
+  const cells = 24, used = Math.max(1, Math.round(cells * r.usedPct / 100));
+  const rating = done ? `
+    <section class="section"><div class="sec-head"><h2>До и после</h2></div>
+      <div class="ba"><figure>${beforeAfter(false)}<figcaption>До · ${r.times[3] || '14:43'}</figcaption></figure><figure>${beforeAfter(true)}<figcaption>После · ${r.times[4] || '15:10'}</figcaption></figure></div></section>
+    <section class="section card" style="padding:16px"><h2 style="font-size:var(--fs-l)">Как всё прошло?</h2><p class="small muted" style="margin-top:4px">Оценку видит директор УК, не мастер.</p>
+      <div class="stars" style="margin-top:12px" role="group" aria-label="Оценка">${[1, 2, 3, 4, 5].map(n => `<button data-star="${n}" class="${(r.rated || 0) >= n ? 'on' : ''}" aria-label="${n} из 5">${ic('star', 's')}</button>`).join('')}</div>
+      <div class="subs" style="margin-top:12px">${['Быстро', 'Чисто', 'Вежливо', 'Объяснил, что было'].map(s => `<button class="chip" aria-pressed="false" data-like>${s}</button>`).join('')}</div>
+      <button class="btn btn-fire btn-block" style="margin-top:16px" data-rate ${r.rated ? '' : 'disabled'}>Отправить оценку</button></section>` : '';
+  return `<div class="bar"><a href="#requests" aria-label="К заявкам">${ic('left')}</a><h1 class="num">Заявка № ${r.id}</h1><button data-sos aria-label="Авария" class="bar-sos">${ic('phone', 'xs')}Авария</button></div>
+  <div class="wrap">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center"><span class="sq" style="width:44px;height:44px;border-radius:var(--r-tile);display:grid;place-items:center;color:#fff;background:${c.color}">${ic(c.icon)}</span>
+      <div><b style="font-size:var(--fs-l);line-height:1.2;display:block">${r.title}</b><span class="small muted">${c.name} · ${r.where}, подъезд ${fi.entrance} · ${r.created}</span></div></div>
+    <div class="next ${done ? 'done' : ''}" role="status"><div class="t">${nextT}</div><div class="w">${nextW}</div></div>
+    <ol class="card steps" style="margin-top:12px">${steps}</ol>
+    ${r.deadline && !done ? `<div class="card sla" style="margin-top:12px"><div class="sla-top"><span>Срок — <b class="num">до ${r.deadline} сегодня</b></span><span class="muted num">прошло 29 мин</span></div>
+      <div class="sla-bar" aria-hidden="true">${Array.from({ length: cells }, (_, i) => `<i class="${i < used ? 'u' : ''}"></i>`).join('')}</div>
+      <p class="xs muted" style="margin-top:8px">Не успеваем — диспетчер позвонит сам и предложит новое время.</p></div>` : ''}
+    ${!done ? `<div class="card person" style="margin-top:12px"><div class="ava" aria-hidden="true">СИ</div><div><b>Сергей Иванов</b><div class="small muted">Сантехник УК «Очаг»</div></div>
+      <div class="person-actions"><button class="btn btn-line" data-toast="Звонок через номер УК — ваш номер скрыт">${ic('phone', 's')}Позвонить</button><button class="btn btn-line" data-toast="Откроется чат заявки в Telegram или MAX">${ic('chat', 's')}Написать</button></div></div>` : ''}
+    ${rating}
+    ${!done ? `<div class="demo">${ic('route', 's')}<span>Демо: так заявка движется, когда мастер нажимает кнопки в боте</span><button class="btn btn-line" style="min-height:40px;font-size:var(--fs-s)" data-advance="${r.id}">Следующий шаг</button></div>
+      <button class="btn btn-ghost btn-block" style="margin-top:8px" data-toast="Заявка отменена (демо)">Отменить заявку</button>` : ''}
+  </div>`;
+}
+function beforeAfter(after) {
+  return `<svg viewBox="0 0 100 100" aria-label="${after ? 'После' : 'До'}"><rect width="100" height="100" fill="${after ? '#dde7e0' : '#cdd6dc'}"/><rect x="0" y="62" width="100" height="38" fill="${after ? '#c6d4ca' : '#b9c5cd'}"/>
+    <path d="M30 40h40" stroke="#7d8b92" stroke-width="6" stroke-linecap="round"/><path d="M50 40v-14h14" stroke="#7d8b92" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="42" y="40" width="16" height="10" rx="2" fill="${after ? '#c4ccd0' : '#8e999f'}"/>
+    ${after ? '<path d="M38 78l8 8 16-18" stroke="#1e4d3b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M50 52c0 4-3 6-3 9a3 3 0 0 0 6 0c0-3-3-5-3-9Z" fill="#2c4fa3"/><ellipse cx="50" cy="80" rx="18" ry="5" fill="#2c4fa3" opacity=".35"/>'}</svg>`;
+}
+
+/* ---------- Заявки ---------- */
+function requests() {
+  const list = state.reqs.filter(r => state.reqTab === 'active' ? !r.done : r.done);
+  return `<div class="bar"><span></span><h1>Мои заявки</h1><button data-sos aria-label="Авария" class="bar-sos">${ic('phone', 'xs')}Авария</button></div>
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" aria-selected="${state.reqTab === 'active'}" data-rtab="active">В работе <span class="num">${active().length}</span></button>
+      <button class="chip" role="tab" aria-selected="${state.reqTab === 'done'}" data-rtab="done">Завершённые <span class="num">${state.reqs.length - active().length}</span></button>
+    </div>
+    ${list.length ? `<div class="card" style="margin-top:14px">${list.map(r => `
+      <a class="req" href="#req/${r.id}"><span class="sq" style="background:${CATS[r.cat].color}">${ic(CATS[r.cat].icon, 's')}</span>
+        <span><b>${r.title}</b><small class="num">№ ${r.id} · ${r.created}</small>${!r.done ? tilesHTML(r.step) : ''}</span>
+        <span class="r">${r.done ? `<span class="tag tag-green">Выполнена</span><small class="num rated" aria-label="Оценка ${r.rated} из 5">${ic('star', 'xs')} ${r.rated}</small>` : `<span class="tag tag-fire">${STEPS[r.step].t}</span>`}</span></a>`).join('')}</div>`
+      : `<div class="card" style="margin-top:14px;padding:24px 16px;text-align:center"><b>Сейчас заявок нет</b><p class="small muted" style="margin-top:6px">Что-то сломалось — вызовите мастера, статус будет виден здесь.</p></div>`}
+    <a class="btn btn-fire btn-block" href="#new" style="margin-top:16px">${ic('plus', 's')}Новая заявка</a>
+    <p class="xs muted" style="margin-top:12px;text-align:center">Заявки также принимаем по телефону и в боте УК в Telegram и MAX — все попадают сюда.</p>
+  </div>`;
+}
+
+/* ---------- Анонсы ---------- */
+function news() {
+  const list = NEWS.filter(n => state.newsFilter === 'all' || n.type === state.newsFilter);
+  return `<div class="bar"><span></span><h1>Анонсы</h1><button data-sos aria-label="Авария" class="bar-sos">${ic('phone', 'xs')}Авария</button></div>
+  <div class="wrap">
+    <div class="explain">${ic('tg', 's')}<span>Анонсы приходят сюда сами из группы дома в Telegram, тема «Анонсы». Опубликовали там — через минуту здесь и в уведомлениях.</span></div>
+    <div class="tabs" role="tablist">${Object.entries(NEWS_TYPES).map(([k, v]) => `<button class="chip" role="tab" aria-selected="${state.newsFilter === k}" data-nf="${k}">${v}</button>`).join('')}</div>
+    <div class="card feed" style="margin-top:14px">${list.length ? list.map(newsItem).join('') : '<article><h3>Пока ничего</h3><p>В этой рубрике свежих анонсов нет.</p></article>'}</div>
+  </div>`;
+}
+
+/* ---------- Подъезды ---------- */
+function house() {
+  const e = state.entrance;
+  const from = (e - 1) * 100 + 1, to = e * 100;
+  const isMine = e === fi.entrance;
+  const facts = [
+    e === 3 ? ['drop', 'Нет горячей воды до 18:00', 'Плановая промывка стояков, А-031', true] : ['check', 'Отключений нет', 'Вода, свет и отопление в норме'],
+    e === 7 ? ['lift', 'Грузовой лифт в ремонте до 16.12', 'Пассажирский работает, А-030', true] : ['lift', 'Лифты работают', 'Пассажирский и грузовой'],
+    ['broom', 'Влажная уборка — пн и чт', 'Мытьё окон на лестнице — раз в квартал'],
+    ['user', e <= 5 ? 'Мастер: Сергей Иванов' : 'Мастер: Олег Петров', e <= 5 ? 'Подъезды 1–5' : 'Подъезды 6–9']
+  ];
+  return `<div class="bar"><a href="#home" aria-label="На главную">${ic('left')}</a><h1>Соловьёва, 2</h1><button data-sos aria-label="Авария" class="bar-sos">${ic('phone', 'xs')}Авария</button></div>
+  <div class="wrap">
+    <h2 class="screen-title">Подъезды и этажи</h2><p class="lead num">900 квартир · 9 подъездов · 21 этаж. Нажмите на подъезд.</p>
+    <div class="card house" style="margin-top:14px"><div id="facade-big"></div></div>
+    <div class="card ent-panel" style="margin-top:12px">
+      <div class="ent-head"><h3>Подъезд ${e}</h3><span class="small muted num">кв. ${from}–${to}${isMine ? ' · ваш' : ''}</span></div>
+      <div class="facts">${facts.map(f => `<div class="fact">${ic(f[0], 's')}<div><b ${f[3] ? 'style="color:#22394a"' : ''}>${f[1]}</b><span>${f[2]}</span></div></div>`).join('')}</div>
+    </div>
+    <section class="section"><div class="sec-head"><h2>Документы дома</h2></div>
+      <div class="card rows">
+        <button class="row" data-toast="Откроется PDF отчёта (пример)"><span class="ico">${ic('doc', 's')}</span><span><b>Отчёт УК за 2025 год</b><small>Что сделали и сколько потратили</small></span>${ic('right', 's')}</button>
+        <button class="row" data-toast="Откроется PDF договора (пример)"><span class="ico">${ic('doc', 's')}</span><span><b>Договор управления</b><small>И что входит в плату за содержание</small></span>${ic('right', 's')}</button>
+        <button class="row" data-toast="Откроется план работ (пример)"><span class="ico">${ic('calendar', 's')}</span><span><b>План работ на 2027 год</b><small>Ремонт, замены, благоустройство</small></span>${ic('right', 's')}</button>
+        <button class="row" data-toast="Откроется страница дома в ГИС ЖКХ"><span class="ico">${ic('shield', 's')}</span><span><b>Дом в ГИС ЖКХ</b><small>Официальное раскрытие информации</small></span>${ic('right', 's')}</button>
+      </div></section>
+    <section class="section"><div class="sec-head"><h2>Двор и въезд</h2></div>
+      <div class="card rows">
+        <button class="row" data-toast="Откроется приложение «Вездеход»: Пропуска → Гостевой"><span class="ico">${ic('car', 's')}</span><span><b>Гостевой пропуск на машину</b><small>Через приложение «Вездеход», один въезд и выезд</small></span>${ic('right', 's')}</button>
+        <button class="row" data-toast="Откроется инструкция: как добавить жильца в домофон"><span class="ico">${ic('key', 's')}</span><span><b>Ключи и домофон</b><small>Новый ключ, доступ для родственников</small></span>${ic('right', 's')}</button>
+      </div></section>
+  </div>`;
+}
+
+/* ---------- Профиль ---------- */
+function profile() {
+  const sw = (k, t, s) => `<div class="switch"><span><b>${t}</b><small>${s}</small></span><button class="tg" role="switch" aria-checked="${state.notif[k]}" data-sw="${k}" aria-label="${t}"></button></div>`;
+  return `<div class="bar"><span></span><h1>Профиль</h1><button data-sos aria-label="Авария" class="bar-sos">${ic('phone', 'xs')}Авария</button></div>
+  <div class="wrap">
+    <div class="card person" style="margin-top:16px"><div class="ava num" aria-hidden="true">${FLAT}</div><div><b>Квартира ${FLAT}</b><div class="small muted num">Подъезд ${fi.entrance}, ${fi.floor} этаж · вход по <span style="white-space:nowrap">+7 ••• •••-••-47</span></div></div></div>
+    <section class="section"><div class="sec-head"><h2>Квитанция «Очага»</h2></div>
+      <div class="card bill"><span class="small muted">Декабрь 2026 · содержание дома</span><div class="sum num">2 340,00 ₽</div>
+        <p class="small muted" style="margin-top:4px">Бумажная квитанция в почтовом ящике. Оплатить онлайн здесь — скоро.</p>
+        <button class="btn btn-line btn-block" style="margin-top:12px" data-toast="Откроется PDF квитанции (пример)">${ic('receipt', 's')}Посмотреть квитанцию</button>
+        <button class="btn btn-block" style="margin-top:8px" disabled>Оплатить онлайн — скоро</button></div></section>
+    <section class="section"><div class="sec-head"><h2>Куда присылать новости</h2></div>
+      <div class="card">${sw('push', 'Уведомления на телефон', 'Статус заявки и отключения в вашем подъезде')}${sw('tg', 'Бот в Telegram', '@ochag_dom_bot (пример)')}${sw('max', 'Бот в MAX', 'Те же уведомления в MAX')}</div></section>
+    <section class="section"><div class="sec-head"><h2>Поставить на экран</h2></div>
+      <div class="card" style="padding:16px"><p class="small">«Очаг» работает как приложение: откройте меню браузера и нажмите «На экран «Домой»». Без App Store и RuStore.</p></div></section>
+    <button class="btn btn-ghost btn-block" style="margin-top:16px" data-toast="Выход (демо)">Выйти</button>
+  </div>${footer()}`;
+}
+
+/* ---------- роутер ---------- */
+function render() {
+  const h = location.hash.slice(1) || 'home';
+  const [route, arg] = h.split('/');
+  let html, tab = route;
+  if (route === 'new') { html = newReq(arg === 'emergency'); tab = null; }
+  else if (route === 'req') { html = track(arg); tab = 'requests'; }
+  else if (route === 'requests') html = requests();
+  else if (route === 'news') html = news();
+  else if (route === 'house') { html = house(); tab = 'home'; }
+  else if (route === 'profile') html = profile();
+  else { html = home(); tab = 'home'; }
+  if (route !== 'new') state.draft = null;
+  app.innerHTML = html;
+  $('#tabbar').hidden = route === 'new';
+  document.querySelectorAll('.tab').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  $('#badge').textContent = active().length; $('#badge').hidden = !active().length;
+  const f = $('#facade'); const a0 = active()[0]; if (f) drawHouse(f, { myFlat: FLAT, myStep: a0 ? a0.step : 5, pinLabel: `Вы · кв. ${FLAT}`, connected: CONNECTED, outages: [{ entrance: 3 }], works: [{ entrance: 7 }] });
+  const fb = $('#facade-big'); if (fb) drawHouse(fb, { myFlat: FLAT, myStep: a0 ? a0.step : 5, pinLabel: `кв. ${FLAT}`, connected: CONNECTED, outages: [{ entrance: 3 }], works: [{ entrance: 7 }], selected: state.entrance, onSelect: e => { state.entrance = e; render(); } });
+}
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  const d = state.draft;
+  if (t.matches('[data-sos]')) { $('#sos').showModal(); return; }
+  if (t.matches('[data-close]')) { $('#sos').close(); }
+  if (t.dataset.toast) { toast(t.dataset.toast); return; }
+  if (t.dataset.cat) { d.cat = t.dataset.cat; d.sub = null; render(); return; }
+  if (t.dataset.sub) { d.sub = t.dataset.sub; render(); return; }
+  if (t.dataset.where) { d.where = t.dataset.where; render(); return; }
+  if (t.matches('[data-photo]')) { d.photos++; render(); return; }
+  if (t.dataset.slot) { d.slot = t.dataset.slot; render(); return; }
+  if (t.matches('[data-back]') && d && d.step) { e.preventDefault(); d.step--; render(); return; }
+  if (t.matches('[data-next]')) {
+    const txt = $('#txt'); if (txt) d.text = txt.value;
+    if (d.step < 2) { d.step++; render(); window.scrollTo(0, 0); return; }
+    const id = String(143 + state.reqs.length - 4).padStart(4, '0');
+    const now = new Date(); const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    state.reqs.unshift({ id, cat: d.cat, title: d.sub || CATS[d.cat].name, where: d.where === 'flat' ? `кв. ${FLAT}` : d.where === 'ent' ? 'подъезд' : 'двор', step: 0, times: [hm], eta: '—', created: 'Сегодня, ' + hm, deadline: '18:00', usedPct: 2 });
+    state.draft = null; location.hash = 'req/' + id; toast(`Заявка № ${id} принята. Следите за шагами здесь.`); return;
+  }
+  if (t.dataset.advance) {
+    const r = state.reqs.find(x => x.id === t.dataset.advance);
+    const clock = ['13:52', '13:58', '14:21', '14:43', '15:10'];
+    if (r.eta === '—') r.eta = '15:30';
+    r.step = Math.min(5, r.step + 1);
+    if (r.step < 5) r.times[r.step] = r.times[r.step] || clock[r.step]; else { r.done = true; r.times[4] = r.times[4] || clock[4]; r.times[3] = r.times[3] || clock[3]; }
+    r.usedPct = Math.min(100, r.usedPct + 14);
+    render(); if (r.done) toast('Мастер отметил «Готово» и приложил фото'); return;
+  }
+  if (t.dataset.star) { const r = state.reqs.find(x => location.hash.includes(x.id)); r.rated = +t.dataset.star; render(); return; }
+  if (t.matches('[data-like]')) { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); return; }
+  if (t.matches('[data-rate]')) { toast('Спасибо! Оценка ушла директору УК'); location.hash = 'requests'; return; }
+  if (t.dataset.rtab) { state.reqTab = t.dataset.rtab; render(); return; }
+  if (t.dataset.nf) { state.newsFilter = t.dataset.nf; render(); return; }
+  if (t.dataset.ent) { state.entrance = +t.dataset.ent; render(); return; }
+  if (t.dataset.sw) { state.notif[t.dataset.sw] = !state.notif[t.dataset.sw]; render(); return; }
+});
+$('#sos').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+render();
+</script>
+</body>
+</html>
