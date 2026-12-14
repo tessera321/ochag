@@ -21,7 +21,6 @@
   /* шапка — стена из зелёных изразцов */
   .top {
     background-color: var(--glaze);
-    background-image: url('assets/tile.svg'); background-size: 128px 128px;
     color: var(--on-glaze); padding: 16px 16px 20px;
   }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -61,7 +60,7 @@
   .tiles { display: flex; gap: 4px; margin-top: 8px; }
   .tiles i { width: 22px; height: 8px; border-radius: 2px; background: var(--surface-2); border: 1px solid var(--line); }
   .tiles i.done { background: var(--glaze); border-color: var(--glaze); }
-  .tiles i.now { background: var(--fire); border-color: var(--fire-press); animation: warm 1.6s var(--ease) infinite alternate; }
+  .tiles i.now { background: #9cc4ae; border-color: var(--glaze); animation: warm 1.6s var(--ease) infinite alternate; }
   @keyframes warm { from { box-shadow: 0 0 0 0 rgba(243,167,18,0); } to { box-shadow: 0 0 0 4px rgba(243,167,18,0.25); } }
 
   .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-card); }
@@ -182,7 +181,6 @@
   /* трекер */
   .next {
     margin-top: 16px; padding: 18px 16px; border-radius: var(--r-card); background: var(--glaze); color: var(--on-glaze);
-    background-image: url('assets/tile.svg'); background-size: 128px 128px;
   }
   .next .t { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; }
   .next .w { margin-top: 6px; color: var(--on-glaze-2); }
@@ -235,7 +233,7 @@
   .req small { color: var(--ink-2); font-size: var(--fs-s); }
   .req .r { text-align: right; display: grid; gap: 4px; justify-items: end; }
   .rated { display: inline-flex; align-items: center; gap: 4px; color: #8a5a06; font-weight: 600; }
-  .rated .icon { fill: var(--fire); stroke: #b07800; }
+  .rated .icon { fill: var(--fire); stroke: var(--fire-press); }
 
   .explain { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cobalt-soft); color: #1f3672; font-size: var(--fs-s); margin-top: 16px; }
 
@@ -394,8 +392,8 @@ function home() {
       <div id="facade"></div>
       <div class="legend">
         <span><i style="background:var(--fire);outline:1.5px solid var(--ink);outline-offset:1px"></i>Ваша квартира — греется, пока идёт заявка</span>
-        <span><i style="background:#f4e0ad"></i>Соседи уже в «Очаге» — <b class="num" style="color:var(--ink)">312</b> из 900</span>
-        <span><i style="background:#c4d3df"></i>Подъезд ${fi.entrance}: нет горячей воды до 18:00</span>
+        <span><i style="background:#cfe1d5"></i>Соседи уже в «Очаге» — <b class="num" style="color:var(--ink)">312</b> из 900</span>
+        <span><i style="background:#c9d6df"></i>Подъезд ${fi.entrance}: нет горячей воды до 18:00</span>
         <span><i style="background:var(--fire);border-radius:50%"></i>Идут работы</span>
       </div>
     </section>

@@ -14,7 +14,6 @@
   .shell { display: grid; grid-template-columns: 232px 1fr; min-height: calc(100dvh - 34px); }
   .rail {
     background-color: var(--glaze); color: var(--on-glaze); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px;
-    background-image: url('assets/tile.svg'); background-size: 128px 128px;
   }
   .rail .logo { padding: 0 8px 18px; }
   .rail .logo small { display: block; color: var(--on-glaze-2); font-size: var(--fs-xs); }
@@ -75,7 +74,7 @@
   .tiles { display: flex; gap: 3px; }
   .tiles i { width: 14px; height: 6px; border-radius: 2px; background: var(--surface-2); border: 1px solid var(--line); }
   .tiles i.done { background: var(--glaze); border-color: var(--glaze); }
-  .tiles i.now { background: var(--fire); border-color: var(--fire-press); }
+  .tiles i.now { background: #9cc4ae; border-color: var(--glaze); }
   .st { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 4px; display: block; white-space: nowrap; }
   .due { font-weight: 600; white-space: nowrap; }
   .due.red { color: var(--cinnabar-press); }
@@ -83,7 +82,7 @@
   .table-wrap { overflow-x: auto; }
   .id-inline, .who-inline { display: none; }
   .rated { display: inline-flex; align-items: center; gap: 4px; color: #8a5a06; font-weight: 600; }
-  .rated .icon { fill: var(--fire); stroke: #b07800; }
+  .rated .icon { fill: var(--fire); stroke: var(--fire-press); }
   @media (max-width: 1240px) { .col-rate, .col-who { display: none; } .who-inline { display: inline; } }
   @media (max-width: 860px) {
     table, tbody { display: block; } thead { display: none; }
@@ -101,7 +100,7 @@
   .house-svg { width: 100%; height: auto; display: block; margin-top: 12px; }
   .scale { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: var(--fs-xs); color: var(--ink-2); }
   .scale i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
-  .insight { margin-top: 12px; display: flex; gap: 10px; padding: 12px; border-radius: 10px; background: var(--fire-soft); color: #5a3c04; }
+  .insight { margin-top: 12px; display: flex; gap: 10px; padding: 12px; border-radius: 10px; background: var(--fire-soft); color: #173d2e; }
   .side > * + * { margin-top: 20px; }
   .masters { padding: 4px 16px; }
   .m { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; }

@@ -24,7 +24,7 @@ window.drawHouse = function (el, o) {
     const sel = o.selected === ent;
     const isOut = outage.has(ent);
     s += `<g class="ent${sel ? ' is-sel' : ''}" data-ent="${ent}">`;
-    if (sel) s += `<rect x="${x0 - 2.5}" y="${roof - 4}" width="${ew + 5}" height="${F * (tile + gap) + 4 + ground}" rx="3" fill="#fdf0d2" stroke="#f3a712" stroke-width="1.5"/>`;
+    if (sel) s += `<rect x="${x0 - 2.5}" y="${roof - 4}" width="${ew + 5}" height="${F * (tile + gap) + 4 + ground}" rx="3" fill="#e3eee7" stroke="#1e4d3b" stroke-width="1.5"/>`;
     s += `<rect x="${x0}" y="0" width="${ew}" height="4" rx="1.5" fill="#1e4d3b"/>`;
     for (let f = 0; f < F; f++) {
       const floorNo = first + (F - 1 - f);
@@ -35,8 +35,8 @@ window.drawHouse = function (el, o) {
         if (heat) {
           const n = heat[flat] || 0;
           fill = n === 0 ? '#dde5e0' : n === 1 ? '#f6d488' : n === 2 ? '#f3a712' : '#c2361d';
-        } else if (isOut) fill = lit && lit.has(flat) ? '#d9cfa8' : '#c4d3df';
-        else if (lit && lit.has(flat)) fill = '#f4e0ad';
+        } else if (isOut) fill = lit && lit.has(flat) ? '#b8cbc6' : '#c9d6df';
+        else if (lit && lit.has(flat)) fill = '#cfe1d5';
         if (o.myFlat === flat) { me = { x, y, flat }; continue; }
         s += `<rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="2" fill="${fill}"><title>Кв. ${flat}, этаж ${floorNo}</title></rect>`;
       }
@@ -44,7 +44,7 @@ window.drawHouse = function (el, o) {
     if (isOut && !heat) s += `<rect x="${x0}" y="${roof}" width="${ew}" height="${F * (tile + gap) - gap}" fill="url(#hatch-${uid})" opacity="0.55" pointer-events="none"/>`;
     const gy = roof + F * (tile + gap);
     s += `<rect x="${x0}" y="${gy}" width="${ew}" height="${ground - 4}" rx="2" fill="${sel ? '#1e4d3b' : '#c9d4cd'}"/>`;
-    s += `<path d="M${x0 + ew / 2 - 5} ${gy + ground - 4}v-6a5 5 0 0 1 10 0v6Z" fill="${sel ? '#f3a712' : '#f2f4ef'}"/>`;
+    s += `<path d="M${x0 + ew / 2 - 5} ${gy + ground - 4}v-6a5 5 0 0 1 10 0v6Z" fill="${sel ? '#ffffff' : '#f5f5f2'}"/>`;
     if (works.has(ent) && !heat) s += `<circle cx="${x0 + ew - 2}" cy="2" r="6.5" fill="#f3a712" stroke="#fff" stroke-width="2"/><path d="M${x0 + ew - 4.5} 2h5M${x0 + ew - 2} -0.5v5" stroke="#1f1604" stroke-width="1.6" stroke-linecap="round" transform="rotate(45 ${x0 + ew - 2} 2)"/>`;
     if (o.onSelect) s += `<rect x="${x0 - egap / 2}" y="0" width="${ew + egap}" height="${H}" fill="transparent" style="cursor:pointer" class="hit" data-ent="${ent}"/>`;
     s += `</g>`;

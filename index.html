@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e4d3b">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <title>УК «Очаг» — управляющая компания дома на Соловьёва, 2 в Балашихе</title>
 <meta name="description" content="Аварийная служба круглосуточно, вызов мастера онлайн со статусами заявки, отключения и новости дома, оплата и показания. УК «Очаг», Балашиха, ул. Соловьёва, 2.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/dom-solovyova-2-1200.webp" imagesrcset="assets/img/dom-solovyova-2-1200.webp 1200w, assets/img/dom-solovyova-2.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/ochag.css">
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -24,40 +25,49 @@
   <a href="master.html">Мастер</a>
   <a href="director.html">Директор</a>
 </nav>
-<header class="site-top glaze-ground">
+<div class="status-strip" role="status">
+  <div class="wrap"><svg class="icon s" aria-hidden="true"><use href="#i-cold"/></svg><span><b>Сегодня до 18:00</b> нет горячей воды в подъезде 3</span><a href="novosti.html"><span class="lbl-long">Все отключения и работы</span><span class="vh">Все отключения и работы</span><svg class="icon xs" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div>
+<header class="site-top">
   <div class="wrap st-in">
     <a class="st-logo" href="index.html" aria-label="Очаг — на главную"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Очаг</b><small>управляющая компания</small></span></a>
     <nav class="st-nav" id="st-nav" aria-label="Разделы сайта"><a href="dom-solovyova-2.html">Наш дом</a><a href="novosti.html">Новости</a><a href="oplata.html">Оплата</a><a href="uslugi.html">Услуги</a><a href="zhitelyam.html">Жителям</a><a href="dokumenty.html">Документы</a><a href="o-kompanii.html">О компании</a><a href="kontakty.html">Контакты</a><a class="nav-cab" href="app.html">Кабинет жителя</a></nav>
     <div class="st-act">
       <a class="st-sos" href="tel:+74950000000" aria-label="Аварийная служба, круглосуточно: +7 (495) 000-00-00"><svg class="icon s" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Аварийная · круглосуточно</small><b class="num"><span class="full">+7 (495) 000-00-00</span><span class="short">Авария</span></b></span></a>
-      <a class="btn btn-on-glaze" href="app.html"><svg class="icon s" aria-hidden="true"><use href="#i-user"/></svg>Кабинет<span class="lbl-long">&nbsp;жителя</span></a>
+      <a class="btn btn-line btn-cab" href="app.html"><svg class="icon s" aria-hidden="true"><use href="#i-user"/></svg><span>Кабинет<span class="lbl-long"> жителя</span></span></a>
       <button class="st-burger" type="button" aria-expanded="false" aria-controls="st-nav" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
 
-<section class="hero glaze-ground" aria-labelledby="h-what">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="hero-pic">
+    <img src="assets/img/dom-solovyova-2-1200.webp" srcset="assets/img/dom-solovyova-2-1200.webp 1200w, assets/img/dom-solovyova-2.webp 2400w" sizes="100vw" width="2400" height="1526" alt="Дом на улице Соловьёва, 2 в Балашихе: кирпичные башни в 21 этаж и двор" fetchpriority="high">
+    <span class="hero-cap">Соловьёва, 2 · Балашиха, мкр Кучино</span>
+  </div>
   <div class="wrap hero-in">
-    <div>
-      <h1 id="h-what">Что случилось?</h1>
-      <p class="hero-sub">Нажмите — подскажем, что сделать прямо сейчас и кто к вам придёт.</p>
-      <div class="stove" role="group" aria-label="Выберите, что случилось">
-        <button class="sit" type="button" data-sit="leak" aria-pressed="true" style="--c:var(--cat-plumb)"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span class="f">Течёт вода</span><span class="s">Течёт</span></button>
-        <button class="sit" type="button" data-sit="power" aria-pressed="false" style="--c:var(--cat-electric)"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span class="f">Нет света</span><span class="s">Свет</span></button>
-        <button class="sit" type="button" data-sit="lift" aria-pressed="false" style="--c:var(--cat-lift)"><svg class="icon" aria-hidden="true"><use href="#i-lift"/></svg><span class="f">Лифт</span><span class="s">Лифт</span></button>
-        <button class="sit" type="button" data-sit="heat" aria-pressed="false" style="--c:var(--cat-heat)"><svg class="icon" aria-hidden="true"><use href="#i-heat"/></svg><span class="f">Холодно дома</span><span class="s">Холодно</span></button>
-        <button class="sit" type="button" data-sit="door" aria-pressed="false" style="--c:var(--cat-door)"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><span class="f">Домофон и шлагбаум</span><span class="s">Домофон</span></button>
-        <button class="sit" type="button" data-sit="clean" aria-pressed="false" style="--c:var(--cat-clean)"><svg class="icon" aria-hidden="true"><use href="#i-broom"/></svg><span class="f">Грязно, мусор</span><span class="s">Грязно</span></button>
-        <button class="sit" type="button" data-sit="bill" aria-pressed="false" style="--c:var(--cat-other)"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg><span class="f">Вопрос по квитанции</span><span class="s">Квитанция</span></button>
-        <button class="sit" type="button" data-sit="other" aria-pressed="false" style="--c:var(--cat-other)"><svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg><span class="f">Другое</span><span class="s">Другое</span></button>
+    <div class="hero-card">
+      <h1 id="h-hero">Управляющая компания дома на&nbsp;Соловьёва,&nbsp;2</h1>
+      <p class="hero-sub">Свои мастера и аварийная служба рядом. Заявку видно от приёма до закрытия — каждый шаг приходит в Telegram или MAX.</p>
+      <div class="hero-act">
+        <a class="btn btn-fire" href="app.html#new">Подать заявку</a>
+        <a class="hero-sos" href="tel:+74950000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Авария, круглосуточно</small><b class="num">+7 (495) 000-00-00</b></span></a>
       </div>
-      <p class="sos-line"><span><svg class="icon xs" aria-hidden="true"><use href="#i-gas"/></svg> Пахнет газом — <b><a href="tel:104">104</a></b></span><span>Пожар — <b><a href="tel:101">101</a></b></span><span>Единая служба — <b><a href="tel:112">112</a></b></span></p>
     </div>
-    <div class="answer" id="answer" aria-live="polite">
-      <h2>Течёт вода</h2>
-      <div class="ans-top"><span class="tag tag-red">Срочно — звоните</span></div>
-      <p>Перекройте кран на стояке и позвоните в аварийную: <a href="tel:+74950000000">+7 (495) 000-00-00</a>.</p>
+  </div>
+</section>
+
+<section class="tasks" aria-labelledby="h-tasks">
+  <div class="wrap">
+    <h2 id="h-tasks" class="vh">Частые дела</h2>
+    <div class="task-grid">
+      <a class="task" href="https://мособлеирц.рф/" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><div><b>Передать показания <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></b><span>в кабинете МосОблЕИРЦ</span></div></a>
+      <a class="task" href="oplata.html"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Оплатить квитанцию</b><span>ЕПД и квитанция «Очага»</span></div></a>
+      <a class="task" href="novosti.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><b>Отключения и работы</b><span>сегодня — подъезд 3</span></div></a>
+      <a class="task" href="zhitelyam.html#propusk"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><div><b>Пропуск для гостя</b><span>въезд через «Вездеход»</span></div></a>
+      <a class="task" href="zhitelyam.html#avariya"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><div><b>Что делать при аварии</b><span>вода, свет, лифт, батареи</span></div></a>
+      <a class="task" href="dokumenty.html"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Документы и отчёты</b><span>договор, тарифы, отчёты</span></div></a>
     </div>
   </div>
 </section>
@@ -91,8 +101,8 @@
       <div class="house-pic">
         <div id="house-pic"></div>
         <div class="legend">
-          <span><i style="background:#f4e0ad"></i>Квартиры, которые уже в кабинете «Очага»</span>
-          <span><i style="background:#c4d3df"></i>Подъезд с отключением</span>
+          <span><i style="background:#cfe1d5"></i>Квартиры, которые уже в кабинете «Очага»</span>
+          <span><i style="background:#c9d6df"></i>Подъезд с отключением</span>
           <span><i style="background:#f3a712;border-radius:50%"></i>Идут работы</span>
         </div>
       </div>
@@ -172,14 +182,14 @@
   <div class="wrap">
     <h2 class="vh" id="h-contact">Связь с «Очагом»</h2>
     <div class="card contact-band">
-      <div><h3>Аварийная · круглосуточно</h3><a class="big num" href="tel:+74950000000">+7 (495) 000-00-00</a><p>Протечки, нет света, застрял лифт.</p></div>
+      <div><h3>Аварийная · круглосуточно</h3><a class="big num red" href="tel:+74950000000">+7 (495) 000-00-00</a><p>Протечки, нет света, застрял лифт.</p></div>
       <div><h3>Офис «Очага»</h3><a class="big num" href="tel:+74950000001">+7 (495) 000-00-01</a><p>пн–пт 9:00–18:00 · Соловьёва, 2, подъезд 1, первый этаж</p></div>
       <div><h3>Чаты дома</h3><div class="btns"><a class="btn btn-line" href="novosti.html#podpiska"><svg class="icon s" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-line" href="novosti.html#podpiska"><svg class="icon s" aria-hidden="true"><use href="#i-chat"/></svg>MAX</a></div></div>
     </div>
   </div>
 </section>
 </main>
-<footer class="site-foot glaze-ground">
+<footer class="site-foot">
   <div class="wrap">
     <div class="sf-grid">
       <div>
