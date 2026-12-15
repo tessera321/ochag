@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e4d3b">
+<meta name="theme-color" content="#25211e">
 <title>Очаг — Соловьёва, 2</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +14,7 @@
   body { min-height: 100dvh; }
   .app { max-width: 460px; margin: 0 auto; min-height: calc(100dvh - 32px); background: var(--tin); position: relative; padding-bottom: 96px; }
   @media (min-width: 760px) {
-    body { background: #dfe6e1; }
+    body { background: #ebe4da; }
     .app { margin: 24px auto; min-height: auto; border-radius: 24px; overflow: clip; box-shadow: var(--shadow-2); }
   }
 
@@ -60,7 +60,7 @@
   .tiles { display: flex; gap: 4px; margin-top: 8px; }
   .tiles i { width: 22px; height: 8px; border-radius: 2px; background: var(--surface-2); border: 1px solid var(--line); }
   .tiles i.done { background: var(--glaze); border-color: var(--glaze); }
-  .tiles i.now { background: #9cc4ae; border-color: var(--glaze); animation: warm 1.6s var(--ease) infinite alternate; }
+  .tiles i.now { background: #f7b58a; border-color: var(--glaze); animation: warm 1.6s var(--ease) infinite alternate; }
   @keyframes warm { from { box-shadow: 0 0 0 0 rgba(243,167,18,0); } to { box-shadow: 0 0 0 4px rgba(243,167,18,0.25); } }
 
   .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-card); }
@@ -88,7 +88,7 @@
     transition: background 140ms var(--ease);
   }
   .row + .row { border-top: 1px solid var(--line); }
-  .row:hover { background: #f7f9f6; }
+  .row:hover { background: #fbf8f4; }
   .row .ico { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; background: var(--surface-2); color: var(--glaze); }
   .row b { display: block; font-weight: 600; font-size: var(--fs-m); line-height: 1.25; }
   .row small { display: block; font-size: var(--fs-s); color: var(--ink-2); }
@@ -149,7 +149,7 @@
     transition: border-color 160ms var(--ease), background 160ms var(--ease);
   }
   .cat:hover { border-color: var(--ink-3); }
-  .cat[aria-pressed="true"] { border-color: var(--glaze); background: #eaf2ec; box-shadow: inset 0 0 0 1.5px var(--glaze); }
+  .cat[aria-pressed="true"] { border-color: var(--glaze); background: #fff1e6; box-shadow: inset 0 0 0 1.5px var(--glaze); }
   .cat .sq { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; color: #fff; }
   .subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .danger-note { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cinnabar-soft); color: #5e1a0c; border: 1px solid #f1c4b9; }
@@ -185,7 +185,7 @@
   .next .t { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; }
   .next .w { margin-top: 6px; color: var(--on-glaze-2); }
   .next .w b { color: #fff; }
-  .next.done { background-color: #eaf2ec; color: var(--ink); background-image: none; border: 1px solid #cfe0d5; }
+  .next.done { background-color: #fff1e6; color: var(--ink); background-image: none; border: 1px solid #f7d2b8; }
   .next.done .w { color: var(--ink-2); }
   .next.done .w b { color: var(--ink); }
 
@@ -227,7 +227,7 @@
   .tabs::-webkit-scrollbar { display: none; }
   .req { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; padding: 14px; align-items: center; text-decoration: none; color: inherit; }
   .req + .req { border-top: 1px solid var(--line); }
-  .req:hover { background: #f7f9f6; }
+  .req:hover { background: #fbf8f4; }
   .req .sq { width: 40px; height: 40px; border-radius: var(--r-tile); display: grid; place-items: center; color: #fff; }
   .req b { display: block; font-weight: 600; line-height: 1.25; }
   .req small { color: var(--ink-2); font-size: var(--fs-s); }
@@ -235,7 +235,7 @@
   .rated { display: inline-flex; align-items: center; gap: 4px; color: #8a5a06; font-weight: 600; }
   .rated .icon { fill: var(--fire); stroke: var(--fire-press); }
 
-  .explain { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cobalt-soft); color: #1f3672; font-size: var(--fs-s); margin-top: 16px; }
+  .explain { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-card); background: var(--cobalt-soft); color: #6e2a08; font-size: var(--fs-s); margin-top: 16px; }
 
   .ent-panel { padding: 16px; }
   .ent-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -392,7 +392,7 @@ function home() {
       <div id="facade"></div>
       <div class="legend">
         <span><i style="background:var(--fire);outline:1.5px solid var(--ink);outline-offset:1px"></i>Ваша квартира — греется, пока идёт заявка</span>
-        <span><i style="background:#cfe1d5"></i>Соседи уже в «Очаге» — <b class="num" style="color:var(--ink)">312</b> из 900</span>
+        <span><i style="background:#fbd3b4"></i>Соседи уже в «Очаге» — <b class="num" style="color:var(--ink)">312</b> из 900</span>
         <span><i style="background:#c9d6df"></i>Подъезд ${fi.entrance}: нет горячей воды до 18:00</span>
         <span><i style="background:var(--fire);border-radius:50%"></i>Идут работы</span>
       </div>
@@ -520,9 +520,9 @@ function track(id) {
   </div>`;
 }
 function beforeAfter(after) {
-  return `<svg viewBox="0 0 100 100" aria-label="${after ? 'После' : 'До'}"><rect width="100" height="100" fill="${after ? '#dde7e0' : '#cdd6dc'}"/><rect x="0" y="62" width="100" height="38" fill="${after ? '#c6d4ca' : '#b9c5cd'}"/>
+  return `<svg viewBox="0 0 100 100" aria-label="${after ? 'После' : 'До'}"><rect width="100" height="100" fill="${after ? '#efe8df' : '#cdd6dc'}"/><rect x="0" y="62" width="100" height="38" fill="${after ? '#dcd2c6' : '#b9c5cd'}"/>
     <path d="M30 40h40" stroke="#7d8b92" stroke-width="6" stroke-linecap="round"/><path d="M50 40v-14h14" stroke="#7d8b92" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="42" y="40" width="16" height="10" rx="2" fill="${after ? '#c4ccd0' : '#8e999f'}"/>
-    ${after ? '<path d="M38 78l8 8 16-18" stroke="#1e4d3b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M50 52c0 4-3 6-3 9a3 3 0 0 0 6 0c0-3-3-5-3-9Z" fill="#2c4fa3"/><ellipse cx="50" cy="80" rx="18" ry="5" fill="#2c4fa3" opacity=".35"/>'}</svg>`;
+    ${after ? '<path d="M38 78l8 8 16-18" stroke="#cc4a0a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M50 52c0 4-3 6-3 9a3 3 0 0 0 6 0c0-3-3-5-3-9Z" fill="#2c4fa3"/><ellipse cx="50" cy="80" rx="18" ry="5" fill="#2c4fa3" opacity=".35"/>'}</svg>`;
 }
 
 /* ---------- Заявки ---------- */

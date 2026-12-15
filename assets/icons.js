@@ -55,11 +55,11 @@
   svg.innerHTML = Object.entries(p).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('') +
     // логотип: изразец с печным устьем и огнём
     `<symbol id="logo" viewBox="0 0 40 40">
-      <rect x="1" y="1" width="38" height="38" rx="7" fill="#1e4d3b"/>
+      <rect x="1" y="1" width="38" height="38" rx="7" fill="#25211e"/>
       <rect x="4" y="4" width="32" height="32" rx="4.5" fill="none" stroke="#3f7c64" stroke-width="1.2"/>
       <path d="M4.6 4.6l3.2 3.2M35.4 4.6l-3.2 3.2M4.6 35.4l3.2-3.2M35.4 35.4l-3.2-3.2" stroke="#3f7c64" stroke-width="1.2"/>
-      <path d="M11 31V20a9 9 0 0 1 18 0v11Z" fill="#f2f4ef"/>
-      <path d="M20 29.5c-3.4 0-5.2-2.2-5.2-4.7 0-2.6 2.1-3.8 2.8-6.3.9 1.2 1.2 2.2 1.1 3.3 1.3-1.3 2.2-3.4 2-5.8 2.9 2 4.5 5.2 4.5 8.6 0 2.7-1.8 4.9-5.2 4.9Z" fill="#f3a712"/>
+      <path d="M11 31V20a9 9 0 0 1 18 0v11Z" fill="#fbf7f2"/>
+      <path d="M20 29.5c-3.4 0-5.2-2.2-5.2-4.7 0-2.6 2.1-3.8 2.8-6.3.9 1.2 1.2 2.2 1.1 3.3 1.3-1.3 2.2-3.4 2-5.8 2.9 2 4.5 5.2 4.5 8.6 0 2.7-1.8 4.9-5.2 4.9Z" fill="#f26a1b"/>
       <path d="M20 29.5c-1.5 0-2.4-1-2.4-2.2 0-1.3 1-2 1.5-3.3.7.8 1 1.5 1 2.2.6-.5 1-1.2 1-2 1 .9 1.4 2 1.4 3.1 0 1.3-1 2.2-2.5 2.2Z" fill="#c2361d"/>
     </symbol>`;
   document.addEventListener('DOMContentLoaded', () => document.body.prepend(svg));
