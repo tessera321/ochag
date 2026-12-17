@@ -27,16 +27,17 @@
   --ink-3: #7a7067;
   /* акцент — тёплый оранжевый «очаг»: кнопки (fire), яркий --flame для иконок и крупных плашек */
   --flame: #f26a1b;
-  --fire: #cc4a0a;
-  --fire-hover: #b8430f;
-  --fire-press: #a93a0c;
+  --fire: #c2410c;
+  --fire-hover: #a93a0c;
+  --fire-press: #92330a;
   --fire-ink: #ffffff;
   --fire-soft: #fff1e6;
+  --peach: #ffe4d0;
   /* состояния */
-  --cobalt: #b8430f;
+  --cobalt: #c2410c;
   --cobalt-soft: #fff1e6;
-  --cinnabar: #c2361d;
-  --cinnabar-press: #a42c16;
+  --cinnabar: #c81e1e;
+  --cinnabar-press: #a51717;
   --cinnabar-soft: #fbe6e1;
   --cold: #a9bdcd;
   --cold-soft: #e3ebf1;

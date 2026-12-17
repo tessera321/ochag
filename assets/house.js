@@ -34,7 +34,7 @@ window.drawHouse = function (el, o) {
         let fill = '#ebe4da';
         if (heat) {
           const n = heat[flat] || 0;
-          fill = n === 0 ? '#ebe4da' : n === 1 ? '#f6d488' : n === 2 ? '#f26a1b' : '#c2361d';
+          fill = n === 0 ? '#ebe4da' : n === 1 ? '#fbd3b4' : n === 2 ? '#f26a1b' : '#c81e1e';
         } else if (isOut) fill = lit && lit.has(flat) ? '#b8cbc6' : '#c9d6df';
         else if (lit && lit.has(flat)) fill = '#fbd3b4';
         if (o.myFlat === flat) { me = { x, y, flat }; continue; }

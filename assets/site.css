@@ -122,15 +122,15 @@ a.tile:hover .tile-go .icon { transform: translateX(3px); }
 .b-sos .gas { margin-top: auto; padding-top: 16px; font-size: var(--fs-xs); color: var(--ink-2); }
 .b-sos .gas a { color: var(--ink); font-weight: 650; }
 
-.b-status { grid-column: span 4; background: var(--fire-soft); }
-.b-status .when { display: inline-flex; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-xs); font-weight: 650; color: var(--fire); }
+.b-status { grid-column: span 4; background: var(--surface); }
+.b-status .when { display: inline-flex; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--fire-soft); font-size: var(--fs-xs); font-weight: 650; color: var(--fire); }
 .b-status h3 { margin-top: 16px; }
 
-.b-pay { grid-column: span 4; background: var(--flame); color: var(--ink); }
-.b-pay .t-ico { background: var(--ink); color: var(--flame); }
+.b-pay { grid-column: span 4; background: var(--peach); color: var(--ink); }
+.b-pay .t-ico { background: var(--flame); color: #fff; }
 .b-pay h3 { margin-top: 18px; }
-.b-pay p { color: #3a1d08; }
-.b-pay .tile-go { color: var(--ink); }
+.b-pay p { color: #5c4a3d; }
+.b-pay .tile-go { color: var(--fire-press); }
 
 .task-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .task-row .tile { min-height: 200px; }

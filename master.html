@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#25211e">
 <title>Очаг — бот мастера</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/ochag.css?v=1217d">
-<script src="assets/icons.js"></script>
+<link rel="stylesheet" href="assets/ochag.css?v=1217e">
+<script src="assets/icons.js?v=1217e"></script>
 <style>
   body { min-height: 100dvh; background: #ebe4da; }
   .chat { max-width: 460px; margin: 0 auto; min-height: calc(100dvh - 34px); display: flex; flex-direction: column; background: #f3eee7; }
@@ -87,7 +87,7 @@ const flow = {
   late: () => { add(`<p>Задерживаюсь на 15 минут</p>${t()}`, 'me'); add(`<p>Предупредил жителя: новое время — около 14:55.</p>${t()}`); return [{ a: 'here', t: 'Я на месте', i: 'pin', main: true }]; },
   here: () => { ci = 2; add(`<p>Я на месте</p>${t()}`, 'me'); add(`<p>Статус «<b>Мастер на месте</b>». Когда закончите — пришлите фото «после» и нажмите «Готово».</p>${t()}`); return [{ a: 'done', t: 'Готово, прикрепить фото', i: 'camera', main: true }, { a: 'parts', t: 'Нужна деталь', i: 'wrench' }]; },
   parts: () => { add(`<p>Нужна деталь: картридж 40 мм</p>${t()}`, 'me'); add(`<p>Записал. Жителю: «Мастер ждёт деталь, вернётся завтра 10:00–12:00». Заявка остаётся в работе.</p>${t()}`); return [{ a: 'done', t: 'Готово, прикрепить фото', i: 'camera', main: true }]; },
-  done: () => { ci = 3; add(`<div class="photo"><svg viewBox="0 0 180 130"><rect width="180" height="130" fill="#efe8df"/><rect y="88" width="180" height="42" fill="#dcd2c6"/><path d="M60 50h60" stroke="#7d8b92" stroke-width="9" stroke-linecap="round"/><path d="M90 50V30h22" stroke="#7d8b92" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="78" y="50" width="24" height="14" rx="3" fill="#c4ccd0"/><path d="M75 106l10 10 22-24" stroke="#cc4a0a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Заменил картридж смесителя, протечки нет.</p>${t()}`, 'me');
+  done: () => { ci = 3; add(`<div class="photo"><svg viewBox="0 0 180 130"><rect width="180" height="130" fill="#efe8df"/><rect y="88" width="180" height="42" fill="#dcd2c6"/><path d="M60 50h60" stroke="#7d8b92" stroke-width="9" stroke-linecap="round"/><path d="M90 50V30h22" stroke="#7d8b92" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="78" y="50" width="24" height="14" rx="3" fill="#c4ccd0"/><path d="M75 106l10 10 22-24" stroke="#c2410c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Заменил картридж смесителя, протечки нет.</p>${t()}`, 'me');
     add(`<p><b>Заявка № 0142 выполнена.</b> Житель получил фото и просьбу оценить работу. Следующая заявка — в 16:00, подъезд 5.</p>${t()}`); return [{ a: 'next', t: 'Мои заявки на сегодня', i: 'list', main: true }]; },
   next: () => { add(`<p><b>На сегодня ещё 2 заявки</b></p><div class="ticket"><dl><dt class="num">№ 0144</dt><dd class="num">Подъезд 5, кв. 452 · засор · 16:00–18:00</dd><dt class="num">№ 0145</dt><dd class="num">Подъезд 2, 1 этаж · течь в подвале · срочно</dd></dl></div>${t()}`); return []; },
   call: () => { add(`<p>Соединяем через номер УК: ваш и жителя номера скрыты друг от друга.</p>${t()}`); return null; },
