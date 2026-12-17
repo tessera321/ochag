@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#25211e">
 <title>Очаг — панель директора</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/ochag.css?v=1217b">
+<link rel="stylesheet" href="assets/ochag.css?v=1217c">
 <script src="assets/icons.js"></script>
 <script src="assets/house.js"></script>
 <style>
@@ -30,8 +30,8 @@
 
   main { padding: 24px 28px 40px; min-width: 0; width: 100%; max-width: 1640px; }
   .head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .head h1 { font-size: var(--fs-xl); font-weight: 600; margin-right: auto; }
-  .head h1 small { display: block; font-family: "Onest", system-ui, sans-serif; font-size: var(--fs-s); color: var(--ink-2); font-weight: 500; letter-spacing: 0; }
+  .head h1 { font-size: var(--fs-xl); font-weight: 800; margin-right: auto; }
+  .head h1 small { display: block; font-family: var(--font-body); font-size: var(--fs-s); color: var(--ink-2); font-weight: 500; letter-spacing: 0; }
   .seg { display: inline-grid; grid-auto-flow: column; background: var(--surface-2); padding: 4px; border-radius: 12px; gap: 4px; }
   .seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; cursor: pointer; color: var(--ink-2); }
   .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
@@ -55,7 +55,7 @@
 
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; margin-top: 20px; align-items: start; }
   .panel-h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .panel-h h2 { font-size: var(--fs-m); font-weight: 500; margin-right: auto; }
+  .panel-h h2 { font-size: var(--fs-m); font-weight: 700; margin-right: auto; }
   .chip { min-height: 34px; font-size: var(--fs-xs); padding: 0 12px; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-size: var(--fs-xs); color: var(--ink-2); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
